@@ -1,0 +1,70 @@
+{
+  "slug": "how-a-cpu-executes-instructions",
+  "title": "How Does a CPU Execute an Instruction?",
+  "thumbnail_text": "HOW A CPU\nRUNS CODE",
+  "thumbnail_query": "CPU die shot",
+  "summary": "A step-by-step walk through one CPU instruction: fetch, decode, execute and write back, with the program counter, registers and a tiny add-two-numbers example.",
+  "tags": [
+    "how cpu works",
+    "instruction cycle",
+    "fetch decode execute",
+    "cpu explained",
+    "program counter",
+    "processor registers",
+    "computer architecture",
+    "pc hardware",
+    "linux",
+    "alu"
+  ],
+  "hashtags": ["#PCHardware", "#CPU", "#ComputerScience"],
+  "sources": [
+    {"label": "Wikipedia: Instruction cycle", "url": "https://en.wikipedia.org/wiki/Instruction_cycle"},
+    {"label": "Wikipedia: Central processing unit", "url": "https://en.wikipedia.org/wiki/Central_processing_unit"},
+    {"label": "Wikipedia: Processor register", "url": "https://en.wikipedia.org/wiki/Processor_register"},
+    {"label": "Wikipedia: Execution unit", "url": "https://en.wikipedia.org/wiki/Execution_unit"}
+  ],
+  "sections": [
+    {
+      "heading": "The clock and program counter",
+      "caption": "The program counter holds the address of the next instruction.",
+      "narration": "Every program, from a text editor to a game, is just a long list of small instructions. The CPU runs them one after another, and the clock sets the pace. A program counter, one of the processor's registers, holds the address of the next instruction. On every tick, the core fetches from that address, does the work, and then moves the program counter forward. A jump or a function call simply loads a different address, and the CPU carries on from there.",
+      "image_queries": ["CPU die shot", "Intel CPU die", "microprocessor"]
+    },
+    {
+      "heading": "Fetch: get the instruction",
+      "caption": "The core reads instruction bytes, usually from the L1 cache.",
+      "narration": "Fetch is the first stage. The CPU sends the program counter to the memory system and asks for the bytes at that address. Often the instruction is already sitting in the L1 instruction cache, so the answer is quick. If not, the request travels through the cache levels to RAM. While the bytes are on their way, the processor may already be fetching the next few instructions, because it can guess where the program is going.",
+      "image_queries": ["Intel Core i7", "Celeron", "Pentium 4"]
+    },
+    {
+      "heading": "Decode: what does it mean",
+      "caption": "The decoder turns an instruction into control signals and micro-ops.",
+      "narration": "Next comes decode. Remember, the instruction is just a pattern of bits. The decoder reads that pattern and works out what the processor should do. In x86 processors the instructions are complex and variable in length, so decoding is a big job. The decoder breaks each instruction into simpler internal operations, called micro-ops, and sets the control signals that tell the rest of the core which datapath to use, such as the math units or the load and store units.",
+      "image_queries": ["microprocessor", "Pentium", "CPU die shot"]
+    },
+    {
+      "heading": "Execute: the ALU does the math",
+      "caption": "The ALU handles math and logic; load and store units move data.",
+      "narration": "Once decoded, the instruction is ready to execute. Arithmetic and logic operations go to the ALU, the arithmetic logic unit. It can add, subtract, compare, and perform bit operations like AND, OR and shift. A load or store instruction instead uses the load and store units to move data between memory and registers. With modern out-of-order cores, the scheduler can issue several ready instructions in the same cycle to different units, so more than one thing happens at once.",
+      "image_queries": ["AMD Ryzen processor", "Threadripper", "Pentium 4"]
+    },
+    {
+      "heading": "Registers: the fastest storage",
+      "caption": "Registers are the fastest storage; compilers keep hot values in them.",
+      "narration": "Where does the work happen? In registers. A general-purpose core has a small number of them, for example sixteen in 64-bit x86, each holding sixty-four bits. Registers are the fastest storage in the whole machine, with no delay beyond the clock cycle. Most instructions read their inputs from registers and write their result back to one. So compilers try hard to keep the hot variables of a program in registers for as long as possible, and only fall back to memory when they run out.",
+      "image_queries": ["Celeron", "microprocessor", "CPU pins"]
+    },
+    {
+      "heading": "A tiny example: A plus B",
+      "caption": "Load, load, add, store: four instructions to add two numbers.",
+      "narration": "Let's make it concrete. Suppose you want to add two numbers, A and B, that live in memory. The program is a short list of instructions. Load the value of A from memory into a register. Load B into another register. Add the two registers and store the result in a third. Store that result back to memory. That is fetch, decode and execute, four times in a row, and it is exactly what your code turns into at the lowest level.",
+      "image_queries": ["CPU core die shot", "Intel CPU die", "CPU die shot"]
+    },
+    {
+      "heading": "Pipelining and the bigger picture",
+      "caption": "Pipelining overlaps fetch, decode and execute for more speed.",
+      "narration": "Real processors go far beyond one instruction at a time. A pipeline overlaps the stages, so while one instruction is executing, the next is being decoded and the one after that is being fetched. Add multiple cores, each with its own pipeline, and the chip can finish billions of instructions every second. So the next time a program feels instant, remember what is really going on: a program counter stepping through memory, one carefully decoded instruction at a time, billions of times a second.",
+      "image_queries": ["Threadripper", "AMD Ryzen processor", "motherboard CPU socket"]
+    }
+  ]
+}

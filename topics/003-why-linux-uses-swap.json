@@ -1,0 +1,69 @@
+{
+  "slug": "why-linux-uses-swap",
+  "title": "Why Does Linux Use Swap?",
+  "thumbnail_text": "LINUX SWAP\nEXPLAINED",
+  "thumbnail_query": "GNOME 3.38",
+  "summary": "What Linux swap really is, how anonymous pages get moved to disk, what swappiness and zram do, and why a little swap helps while too much swapping hurts.",
+  "tags": [
+    "linux swap",
+    "swap space",
+    "swappiness",
+    "zram",
+    "linux memory management",
+    "linux explained",
+    "linux tutorial",
+    "pc hardware",
+    "pc tech daily"
+  ],
+  "hashtags": ["#Linux", "#PCHardware", "#TechTips"],
+  "sources": [
+    {"label": "Wikipedia: Paging", "url": "https://en.wikipedia.org/wiki/Paging"},
+    {"label": "Wikipedia: zram", "url": "https://en.wikipedia.org/wiki/Zram"},
+    {"label": "Linux kernel docs: vm sysctl (swappiness)", "url": "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html"},
+    {"label": "Linux kernel docs: zram", "url": "https://www.kernel.org/doc/html/latest/admin-guide/blockdev/zram.html"}
+  ],
+  "sections": [
+    {
+      "heading": "What swap actually is",
+      "caption": "Swap is disk space the kernel uses to park cold memory pages.",
+      "narration": "Linux loves to use RAM as a cache for files, and when you open programs it hands out memory pages to hold their data. Sometimes there is more demand than physical RAM. That is where swap comes in. Swap is disk space, either a dedicated partition or a file, that the kernel can use to park memory pages that have not been touched in a while. It is much slower than RAM, but it keeps programs alive instead of crashing them.",
+      "image_queries": ["GNOME 3.38", "Linux desktop", "GNOME 40"]
+    },
+    {
+      "heading": "Pages and anonymous memory",
+      "caption": "Anonymous pages have no file on disk, so they go to swap.",
+      "narration": "Linux manages memory in small blocks called pages, usually four kilobytes each. File pages are easy to drop, because a clean copy already exists on disk. Anonymous memory is different. That is the heap and stack of your running programs, data that has no file behind it. When the kernel needs free RAM, it can write some anonymous pages out to swap and reuse the physical frame. When the program touches that page again, it is read back in, and the program never notices.",
+      "image_queries": ["RAM", "SDRAM", "DDR4 SDRAM module"]
+    },
+    {
+      "heading": "Swap partition or swapfile",
+      "caption": "A swapfile is easy to resize; hibernation needs swap as big as RAM.",
+      "narration": "So where should swap live? Older guides say a swap partition double the size of RAM. Today a swapfile is usually easier, because you can create it with a couple of commands and resize it later. Many distributions still set up a small swap partition or a swap file during install. How big should it be? For a desktop, a few gigabytes is plenty. For a laptop that hibernates, you need at least as much swap as RAM, because hibernation writes all of memory to disk.",
+      "image_queries": ["SSD", "M.2 SSD", "NVMe SSD"]
+    },
+    {
+      "heading": "Swappiness",
+      "caption": "vm.swappiness tunes how eagerly the kernel moves pages to swap.",
+      "narration": "The kernel has a tunable called vm dot swappiness. People often think it is a percentage, but it is really a preference score from zero to two hundred, with a default around sixty. It tells the kernel how much it should favor moving anonymous pages to swap versus dropping file cache. Setting it low, for example ten, makes Linux swap less aggressively. Setting it to one hundred makes the kernel treat swap and file cache more equally. It does not turn swapping off completely, and it is not a magic speed fix.",
+      "image_queries": ["Ubuntu desktop screenshot", "Linux Mint Cinnamon", "KDE Plasma desktop"]
+    },
+    {
+      "heading": "zram: swap that stays in RAM",
+      "caption": "zram compresses swapped pages inside RAM instead of writing to disk.",
+      "narration": "Some systems swap into RAM itself. zram creates a compressed block device in memory and uses it as swap. When a page is written, the kernel compresses it, often to a third of its size, and keeps it there. Reading it back means decompressing instead of waiting for a disk. This is popular on low-RAM laptops, Chromebooks and the Raspberry Pi. Fedora and Ubuntu now use zram by default on many installs, because it is fast and avoids SSD writes entirely.",
+      "image_queries": ["AMD Ryzen processor", "Intel Core i7", "Pentium 4"]
+    },
+    {
+      "heading": "SSD wear and thrashing",
+      "caption": "Thrashing means RAM is too small, and the disk never stops.",
+      "narration": "What about SSDs? Early SSDs had limited write endurance, so people worried that swapping would wear them out. A modern SSD can handle hundreds of terabytes of writes, so normal swapping is not a problem. The real risk is thrashing. If the active working set does not fit in RAM, the system spends its time swapping pages in and out, and everything slows to a crawl. You can spot it when the disk is busy and the system feels frozen while you switch between open programs. The fix is more RAM or fewer open programs, not a faster SSD.",
+      "image_queries": ["Crucial SSD", "SSD", "NVMe SSD"]
+    },
+    {
+      "heading": "When swap helps and when it hurts",
+      "caption": "Use free or a system monitor to see if swap is really being used.",
+      "narration": "So is swap good or bad? It is a safety net. With a little swap, the kernel can move cold pages out of the way and use RAM to cache the files you are actually working with. That makes everyday desktop use smoother. On the other hand, if a machine is constantly swapping, swap hides a memory shortage rather than fixing it. Check free memory and swap with the free command or in your system monitor, then decide whether you need more RAM.",
+      "image_queries": ["Linux", "Tux", "Debian"]
+    }
+  ]
+}
