@@ -1,0 +1,69 @@
+{
+  "slug": "how-overclocking-works",
+  "title": "How Overclocking Works, and Where It Goes Wrong",
+  "thumbnail_text": "OVERCLOCKING\nEXPLAINED",
+  "thumbnail_query": "CPU cooler",
+  "summary": "How overclocking raises clock speed with multipliers and voltage, why power and heat grow so fast, what the silicon lottery means, and how to test stability without frying your PC.",
+  "tags": [
+    "overclocking",
+    "cpu overclocking",
+    "pc tuning",
+    "xmp",
+    "expo",
+    "cpu voltage",
+    "pc hardware",
+    "bios",
+    "performance tuning",
+    "silicon lottery"
+  ],
+  "hashtags": ["#Overclocking", "#PCHardware", "#PCBuilding"],
+  "sources": [
+    {"label": "Wikipedia: Overclocking", "url": "https://en.wikipedia.org/wiki/Overclocking"},
+    {"label": "Wikipedia: Computer cooling", "url": "https://en.wikipedia.org/wiki/Computer_cooling"},
+    {"label": "Wikipedia: Thermal design power", "url": "https://en.wikipedia.org/wiki/Thermal_design_power"}
+  ],
+  "sections": [
+    {
+      "heading": "What the clock really is",
+      "caption": "Base clock times multiplier gives the speed in gigahertz.",
+      "narration": "Every processor has a clock, a heartbeat that tells it when to do the next piece of work. A CPU rated at four gigahertz ticks about four billion times per second. The speed comes from two numbers in your BIOS: a base clock, usually one hundred megahertz, and a multiplier. One hundred megahertz times a multiplier of forty gives four gigahertz. Overclocking simply raises those numbers so the chip does more work each second, as long as it can stay cool and stable.",
+      "image_queries": ["overclock", "Intel Core i7", "motherboard"]
+    },
+    {
+      "heading": "Multiplier and base clock",
+      "caption": "Raise the multiplier, not the base clock, and the rest of the PC stays happy.",
+      "narration": "On most modern CPUs, the multiplier is the easy dial. Unlocked processors, like Intel's K and KF parts or almost all AMD Ryzen chips, let you raise it directly. The base clock is shared by the whole system: memory, PCI Express, and storage all depend on it. So overclockers usually leave it near one hundred megahertz and adjust the multiplier instead. Raise it too far and the whole machine can refuse to boot or corrupt data. The multiplier is cleaner because it touches only the core.",
+      "image_queries": ["UEFI BIOS", "motherboard", "CPU socket"]
+    },
+    {
+      "heading": "Voltage and heat",
+      "caption": "Power grows with voltage squared, so small voltage bumps make big heat.",
+      "narration": "Here is the catch. A transistor switches faster when it gets more voltage, so a higher clock usually needs a higher voltage to stay stable. But power grows with the square of voltage, and frequency adds another factor on top. A small voltage bump can mean a large jump in heat. That is why cooling is not optional. Every chip has a safe voltage range, and past a point, pushing harder shortens its life or triggers thermal throttling. An overheating CPU will slow itself down right when you want it to go faster.",
+      "image_queries": ["CPU cooler", "heatsink", "CPU fan"]
+    },
+    {
+      "heading": "The silicon lottery",
+      "caption": "Two identical CPUs can overclock very differently. Test your own chip.",
+      "narration": "Chips are manufactured in huge batches, and no two are exactly identical. The same model can differ in how much voltage it needs for a given clock. Some samples overclock far past their rated speed, while others barely move. Enthusiasts call this the silicon lottery. It is also why overclocking guides tell you to test your own chip rather than copy someone else's settings. A stable result on one processor may crash instantly on another that came off the same production line.",
+      "image_queries": ["tower cooler", "CPU cooler", "heatsink"]
+    },
+    {
+      "heading": "Stability testing",
+      "caption": "Boots is not stable. Hours of heavy load with no errors is stable.",
+      "narration": "An overclock is only as good as its stability test. A machine that boots and opens a browser has not proven anything. Real testing runs heavy workloads for hours, watching for calculation errors, crashes, or a sudden blue screen. Stress tools push every core at once while monitoring temperatures and voltage. A good result runs for hours with no errors and safe temperatures. Many enthusiasts then step back one notch, because a slightly lower clock is far more pleasant than a crash in the middle of important work.",
+      "image_queries": ["overclock", "CPU cooler", "CPU fan"]
+    },
+    {
+      "heading": "Memory profiles: XMP and EXPO",
+      "caption": "XMP and EXPO enable the memory speed your kit was actually tested for.",
+      "narration": "Memory has an easy overclock too. Most DDR4 and DDR5 kits can run faster than the default speed your motherboard picks on first boot. Intel calls the one-click profile XMP, and AMD calls its version EXPO. Both are stored on the RAM module and tell the board the voltage and timings the kit was tested for. Enabling the profile gets you the speed you paid for. Beyond that, manual memory tuning can add more, but it is far more fiddly than tuning the CPU.",
+      "image_queries": ["RAM stick", "DDR4 RAM", "RAM module"]
+    },
+    {
+      "heading": "Risks and the sane approach",
+      "caption": "Small steps, one change at a time, careful monitoring, long stability test.",
+      "narration": "Overclocking is not free performance. Heat goes up, power draw goes up, and some chips degrade faster at high voltage. A failed memory overclock can quietly corrupt files without a single warning. If something goes wrong, most boards let you reset the settings with a jumper or a clear CMOS button. The sane approach is small steps, one change at a time, careful monitoring, and a long stability test. Done that way, overclocking is a fun hobby, not a gamble.",
+      "image_queries": ["motherboard", "CPU cooler", "tower cooler"]
+    }
+  ]
+}

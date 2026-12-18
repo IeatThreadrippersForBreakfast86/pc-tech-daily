@@ -1,0 +1,69 @@
+{
+  "slug": "what-is-the-linux-kernel",
+  "title": "What Is the Linux Kernel and What Does It Do?",
+  "thumbnail_text": "LINUX\nKERNEL",
+  "thumbnail_query": "Linux kernel panic",
+  "summary": "What the Linux kernel actually does: system calls, drivers, modules, the scheduler, memory management, and where the line sits between kernel space and user space.",
+  "tags": [
+    "linux kernel",
+    "linux",
+    "kernel",
+    "operating system",
+    "system calls",
+    "linux explained",
+    "linux tutorial",
+    "pc hardware",
+    "open source",
+    "computing"
+  ],
+  "hashtags": ["#Linux", "#Kernel", "#OpenSource"],
+  "sources": [
+    {"label": "Wikipedia: Linux kernel", "url": "https://en.wikipedia.org/wiki/Linux_kernel"},
+    {"label": "Wikipedia: Kernel (operating system)", "url": "https://en.wikipedia.org/wiki/Kernel_(operating_system)"},
+    {"label": "Wikipedia: System call", "url": "https://en.wikipedia.org/wiki/System_call"}
+  ],
+  "sections": [
+    {
+      "heading": "The boss of the machine",
+      "caption": "The kernel shares the CPU, memory and devices between all your programs.",
+      "narration": "Your computer runs a lot of programs at once: a browser, a music player, a terminal. They all want the same processor, memory, and devices, and none of them can be trusted to share nicely. The Linux kernel is the program in charge. It sits between your applications and the hardware. It decides which program runs next, who gets which memory, and how data reaches a disk or network card. Without a kernel, every application would have to talk to the hardware directly, which would be chaos.",
+      "image_queries": ["Linux kernel panic", "Linux", "Linux console"]
+    },
+    {
+      "heading": "Kernel space and user space",
+      "caption": "The kernel has full access. Applications only touch their own memory.",
+      "narration": "This control comes with a safety boundary. The processor has privilege levels. The kernel runs in kernel space, with full access to memory, devices, and special instructions. Applications run in user space, in a restricted mode where they can only touch their own memory. If a program wants something outside its box, it must ask the kernel. That separation is the backbone of Linux security: a crashing browser cannot directly scribble over another program's data.",
+      "image_queries": ["Linux laptop", "Tux penguin", "Linux console"]
+    },
+    {
+      "heading": "System calls: the doorway",
+      "caption": "open, read, write: system calls are how programs ask the kernel for help.",
+      "narration": "The asking happens through system calls. When a program opens a file, it calls something like open. When it reads from a socket or starts another program, that is a system call too. The call switches the processor into kernel mode, runs the kernel's implementation, and returns the result. Your code rarely makes system calls directly; libraries like the C library wrap them. Still, the set of system calls is the kernel's public interface, and it stays compatible for decades.",
+      "image_queries": ["Linux terminal", "Linux command", "Linux console"]
+    },
+    {
+      "heading": "Drivers and modules",
+      "caption": "Most drivers live in the kernel, and many can be loaded while it runs.",
+      "narration": "Every disk, network card, keyboard, and graphics chip needs code that knows how to talk to it. That code is a driver, and in Linux most drivers live inside the kernel. Many of them are modules: pieces of code that can be loaded and unloaded while the system runs. Plug in a USB device and the kernel can load the matching driver on the spot. The command lsmod lists the modules that are loaded right now.",
+      "image_queries": ["Linux desktop", "GNOME Shell", "KDE Plasma"]
+    },
+    {
+      "heading": "The scheduler: sharing the CPU",
+      "caption": "The scheduler gives every task a fair share and keeps the desktop responsive.",
+      "narration": "The scheduler decides which runnable task gets the processor and for how long. Linux uses a scheduler called CFS, the completely fair scheduler, as its default for years, with newer alternatives in recent kernels. It tries to give every task a fair share while favoring interactive work like your keyboard and mouse. That is why a big compile in the background does not lock up your desktop. With many cores, the scheduler also spreads work across them and keeps related tasks close in the cache.",
+      "image_queries": ["CPU die shot", "CPU core die shot", "AMD Ryzen processor"]
+    },
+    {
+      "heading": "Memory management",
+      "caption": "Every process sees its own virtual memory, mapped to real RAM by the kernel.",
+      "narration": "The kernel also owns your memory. Each process thinks it has one big, private address space. The kernel maps those virtual addresses to real physical RAM, using page tables the processor actually reads. When RAM runs low, the kernel can move pages out to swap and bring them back later. It also keeps recently used files in spare RAM as a page cache, so reads feel faster the second time. Every allocation your program makes goes through this system.",
+      "image_queries": ["RAM stick", "DDR4 RAM", "RAM module"]
+    },
+    {
+      "heading": "One big kernel, or many?",
+      "caption": "Linux is monolithic at the core, with modules and user-space pieces for flexibility.",
+      "narration": "Linux is a monolithic kernel, meaning the whole core, from memory management to most drivers, runs together in kernel space. The advantage is speed and simple sharing of internal code. Other systems, like Minix or QNX, use a microkernel with a tiny core and many services in user space. Linux borrows some of that flexibility with loadable modules and user-space pieces like FUSE file systems and network drivers over DPDK. The result is a kernel that is both fast and adaptable.",
+      "image_queries": ["Tux penguin", "Linux laptop", "Linux desktop"]
+    }
+  ]
+}
