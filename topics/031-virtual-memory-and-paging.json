@@ -1,0 +1,70 @@
+{
+  "slug": "virtual-memory-and-paging",
+  "title": "Virtual Memory and Paging Explained",
+  "thumbnail_text": "VIRTUAL MEMORY\nEXPLAINED",
+  "thumbnail_query": "DDR4 SDRAM module",
+  "summary": "How virtual memory works: virtual addresses, the MMU, page tables, page faults, demand paging, swap, and why every process thinks it owns the whole machine.",
+  "tags": [
+    "virtual memory",
+    "paging",
+    "page table",
+    "page fault",
+    "mmu",
+    "swap",
+    "linux memory",
+    "operating systems",
+    "computer science",
+    "ram"
+  ],
+  "hashtags": ["#Linux", "#OperatingSystems", "#ComputerScience"],
+  "sources": [
+    {"label": "Wikipedia: Virtual memory", "url": "https://en.wikipedia.org/wiki/Virtual_memory"},
+    {"label": "Wikipedia: Page table", "url": "https://en.wikipedia.org/wiki/Page_table"},
+    {"label": "Wikipedia: Page fault", "url": "https://en.wikipedia.org/wiki/Page_fault"},
+    {"label": "Linux kernel docs: Memory management concepts", "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html"}
+  ],
+  "sections": [
+    {
+      "heading": "The memory illusion",
+      "caption": "Every process sees its own private memory. That is an illusion.",
+      "narration": "Every program on your computer believes it has a large, private stretch of memory all to itself. It can read and write addresses as if no other program exists. That is an illusion. The physical chips only hold so much, and many processes are running at once. The operating system and the processor's memory management unit work together to maintain the illusion. The system that does this is called virtual memory, and its core idea is simple: the addresses a program uses are not the addresses of real RAM.",
+      "image_queries": ["DDR4 SDRAM module", "RAM stick", "computer memory module"]
+    },
+    {
+      "heading": "Virtual addresses and the MMU",
+      "caption": "The MMU translates virtual addresses into physical ones.",
+      "narration": "When a program reads from an address, the CPU does not send that address straight to the memory chips. It goes to the memory management unit, the MMU, which translates it into a physical address. The translation happens in hardware on every access, so it has to be fast. The MMU splits the address into a page number and an offset. The offset stays the same. The page number is looked up in a table that belongs to the current process, and the result points to the real page frame in RAM.",
+      "image_queries": ["CPU die shot", "AMD Ryzen processor", "Intel CPU die"]
+    },
+    {
+      "heading": "Pages and page tables",
+      "caption": "4 KB pages, multi-level page tables, and a TLB cache for speed.",
+      "narration": "Memory is divided into fixed-size blocks called pages. On x86 and most other systems, a page is usually four kilobytes. The table that maps pages is called the page table. A single flat table for a modern sixty-four-bit address space would be enormous, so systems use several levels of tables, and they only create the parts that are actually needed. To avoid looking up the table on every access, the MMU caches recent translations in a small, very fast unit called the translation lookaside buffer, or TLB.",
+      "image_queries": ["RAM stick", "DDR4 SDRAM module", "DDR3 RAM"]
+    },
+    {
+      "heading": "A page fault",
+      "caption": "A page fault lets the kernel load a missing page, then retry.",
+      "narration": "Sometimes a program touches a valid address that is not currently in RAM. The page table entry says so: the page is marked not present. The MMU raises an exception called a page fault and hands control to the kernel. The kernel finds where the data lives, loads the page into a free frame, updates the table, and restarts the instruction. Programs can even use page faults on purpose, such as when the memory manager maps a file into memory lazily, so a large file appears to load instantly.",
+      "image_queries": ["computer memory module", "NVMe SSD", "Samsung SSD"]
+    },
+    {
+      "heading": "Demand paging and swap",
+      "caption": "Load pages on demand. Move cold pages to swap when RAM is tight.",
+      "narration": "Demand paging means a program's pages are loaded only when they are touched. A new process can start without copying its whole image into RAM. The same idea extends beyond physical memory. Linux can move cold pages to a swap area on disk or SSD. Reading from swap is far slower than RAM, but it frees space for active work. Linux also keeps recently used file contents in spare memory as a page cache, so reads hit RAM instead of the disk. Unused memory is wasted memory, so the kernel tries to use it all.",
+      "image_queries": ["hard disk drive", "M.2 SSD", "NVMe SSD"]
+    },
+    {
+      "heading": "Private memory and isolation",
+      "caption": "Separate page tables keep processes apart. Copy-on-write saves memory.",
+      "narration": "Because each process has its own page table, two programs can use the same virtual address and still touch different physical memory. One process cannot read another's data unless the kernel maps it on purpose. This isolation is a foundation of system security. When a program asks the kernel to fork a new process, the two can initially share memory read-only, and the kernel copies a page only when one side writes to it. That technique is called copy-on-write.",
+      "image_queries": ["DDR3 RAM", "DIMM RAM stick", "RAM stick"]
+    },
+    {
+      "heading": "When memory runs out",
+      "caption": "When RAM and swap fill up, the kernel's OOM killer steps in.",
+      "narration": "What happens when RAM and swap are both full? Linux has an out-of-memory killer that picks a process to end, based on memory use and other scores. It is crude, but it keeps the system alive. You can see how all this behaves with a few commands: free shows memory use, and files under slash proc show page tables, faults, and swap. The next time a program seems to have unlimited memory, remember it is the kernel and the MMU doing the bookkeeping, one page at a time.",
+      "image_queries": ["DDR5 memory module", "DIMM RAM stick", "computer memory module"]
+    }
+  ]
+}
