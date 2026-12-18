@@ -1,0 +1,70 @@
+{
+  "slug": "how-ram-works",
+  "title": "How RAM Works: DRAM, Ranks and Latency",
+  "thumbnail_text": "HOW RAM\nWORKS",
+  "thumbnail_query": "DDR4 SDRAM module",
+  "summary": "What is inside a RAM stick: DRAM cells made of one transistor and one capacitor, refresh, ranks, DDR generations, timings, dual channel and ECC.",
+  "tags": [
+    "how ram works",
+    "dram explained",
+    "ddr4",
+    "ddr5",
+    "ram timings",
+    "dual channel",
+    "ecc memory",
+    "pc hardware",
+    "computer memory",
+    "linux"
+  ],
+  "hashtags": ["#PCHardware", "#RAM", "#TechTips"],
+  "sources": [
+    {"label": "Wikipedia: Dynamic random-access memory", "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory"},
+    {"label": "Wikipedia: DDR5 SDRAM", "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM"},
+    {"label": "Wikipedia: Memory rank", "url": "https://en.wikipedia.org/wiki/Memory_rank"},
+    {"label": "Wikipedia: ECC memory", "url": "https://en.wikipedia.org/wiki/ECC_memory"}
+  ],
+  "sections": [
+    {
+      "heading": "A grid of tiny cells",
+      "caption": "Each DRAM cell is one transistor and one capacitor holding one bit.",
+      "narration": "RAM is where your computer keeps everything it is working on right now: open programs, documents, and the operating system itself. Inside each memory chip is a huge grid of tiny cells. Each cell stores one bit, and each cell is built from just two parts: a transistor and a capacitor. The capacitor holds a small electric charge, charged for a one and empty for a zero. The transistor acts as a switch, letting the memory circuit read or change that charge when asked.",
+      "image_queries": ["RAM", "SDRAM", "DDR4 SDRAM module"]
+    },
+    {
+      "heading": "Rows, columns and refresh",
+      "caption": "Reading a row copies it to sense amps; leaking cells need constant refresh.",
+      "narration": "Cells are arranged in rows and columns, and the chip activates one row at a time. It copies the whole row into a small set of sense amplifiers, which is why the whole row comes along with every read. Then the column address picks the bits you asked for. The problem is that capacitors leak. Within milliseconds a stored charge fades, so the memory controller must refresh every row regularly, reading and rewriting it. That is why this is called dynamic RAM: the data is always moving to stay alive.",
+      "image_queries": ["DDR4 SDRAM module", "DIMM RAM stick", "RAM"]
+    },
+    {
+      "heading": "Ranks, chips and DIMMs",
+      "caption": "A rank is a set of memory chips that answer commands together.",
+      "narration": "A memory module, the stick you plug into the motherboard, is called a DIMM. Each stick is made of several DRAM chips, and together those chips form a rank. All the chips in a rank respond to the same command at the same time, each supplying part of the data bus. Many sticks carry two ranks, one on each side or interleaved on one side. Ranks add capacity and can help bandwidth, but they also put more load on the memory controller, which is why motherboards limit how many you can use at full speed.",
+      "image_queries": ["RAM", "laptop SO-DIMM", "DIMM RAM stick"]
+    },
+    {
+      "heading": "DDR: double data rate",
+      "caption": "DDR moves data on both clock edges; DDR4 and DDR5 are not interchangeable.",
+      "narration": "Modern memory is called DDR, or double data rate. It transfers data on both the rising and falling edge of the clock, doubling the throughput compared to older single data rate memory. DDR4 and DDR5 are not interchangeable: they use different voltages, timings and key notches, so a DDR5 stick will not fit a DDR4 slot. Each generation raises the data rate considerably. A DDR5 module can move data at five thousand megatransfers per second or more, compared to around three thousand two hundred for a typical DDR4 module.",
+      "image_queries": ["DDR5 memory module", "DDR4 SDRAM module", "SDRAM"]
+    },
+    {
+      "heading": "Timings and latency",
+      "caption": "CAS latency is in clock cycles; real delay is measured in nanoseconds.",
+      "narration": "Memory timings are usually written as a series of numbers, like CL sixteen, eighteen, eighteen, thirty-eight. The first number, CAS latency, is how many clock cycles pass before the memory returns the requested column of data. As clock speeds rise, the number of cycles grows too, so comparing cycle counts across generations is misleading. Real delay is measured in nanoseconds. A DDR5 kit with higher cycle counts can still have similar latency to DDR4, and for most everyday tasks, bandwidth and capacity matter more than the last few nanoseconds.",
+      "image_queries": ["SDRAM", "RAM", "DDR5 memory module"]
+    },
+    {
+      "heading": "Dual channel and bandwidth",
+      "caption": "Two matching sticks in the right slots enable dual channel bandwidth.",
+      "narration": "The memory controller talks to your sticks over channels. Most desktop CPUs support two channels, and boards usually have four slots, two per channel. You get the best bandwidth when you fill both channels with matching sticks, for example two eight gigabyte modules, which is what people mean by dual channel. One stick uses only half the channels and roughly halves memory bandwidth. Check your manual for which slots to populate: often it is the second and fourth slots from the CPU.",
+      "image_queries": ["motherboard", "motherboard CPU socket", "RAM"]
+    },
+    {
+      "heading": "Capacity, ECC and what to buy",
+      "caption": "Capacity and compatibility matter more than peak speed for most users.",
+      "narration": "Finally, what should you buy? Capacity decides what can fit in memory at once. Sixteen gigabytes is a comfortable baseline for a modern desktop, and thirty-two gives more room for games, virtual machines and large builds. Speed helps integrated graphics and memory-hungry workloads, and it also depends on what your CPU and board support. ECC memory, common in servers, can detect and correct bit errors, and some desktop platforms support it too. When in doubt, check the motherboard's memory compatibility list before you buy.",
+      "image_queries": ["AMD Ryzen processor", "Threadripper", "Intel Core i7"]
+    }
+  ]
+}

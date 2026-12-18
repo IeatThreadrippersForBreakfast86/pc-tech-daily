@@ -1,0 +1,70 @@
+{
+  "slug": "motherboard-chipset-explained",
+  "title": "What Does a Motherboard Chipset Do?",
+  "thumbnail_text": "MOTHERBOARD\nCHIPSET",
+  "thumbnail_query": "motherboard",
+  "summary": "How a motherboard chipset works, from the old northbridge and southbridge to today's single platform controller hub, plus PCIe lanes, VRMs, sockets and how to pick a board.",
+  "tags": [
+    "motherboard chipset",
+    "chipset explained",
+    "motherboard",
+    "northbridge southbridge",
+    "pcie lanes",
+    "vrm motherboard",
+    "cpu socket",
+    "pc hardware",
+    "pc building",
+    "linux"
+  ],
+  "hashtags": ["#PCHardware", "#PCBuilding", "#TechTips"],
+  "sources": [
+    {"label": "Wikipedia: Motherboard", "url": "https://en.wikipedia.org/wiki/Motherboard"},
+    {"label": "Wikipedia: Chipset", "url": "https://en.wikipedia.org/wiki/Chipset"},
+    {"label": "Wikipedia: PCI Express", "url": "https://en.wikipedia.org/wiki/PCI_Express"},
+    {"label": "Wikipedia: Voltage regulator module", "url": "https://en.wikipedia.org/wiki/Voltage_regulator_module"}
+  ],
+  "sections": [
+    {
+      "heading": "The board is the nervous system",
+      "caption": "The motherboard connects the CPU, RAM, storage and expansion cards.",
+      "narration": "A motherboard is more than a slab of fiberglass. It is the wiring hub that ties the CPU, memory, storage, USB ports and expansion slots together. Traces in the board carry power and high-speed signals between those parts, and small chips handle the housekeeping. When you pick a board, you are really choosing which connections your PC will have, and how well they are wired. Let's look at the parts that matter and the chipset at the center of it all.",
+      "image_queries": ["motherboard", "ASUS motherboard", "CPU socket"]
+    },
+    {
+      "heading": "Northbridge and southbridge",
+      "caption": "Once there were two chips: a fast northbridge and a slower southbridge.",
+      "narration": "Older boards used two chips. The northbridge sat close to the CPU and handled the fastest things: memory and the graphics slot. The southbridge handled slower devices, like storage, USB, audio and network. As time went on, the memory controller and then the graphics lanes moved into the CPU itself. That left the northbridge with less and less to do. By the late two thousands, it had disappeared from most desktop boards, and its remaining duties merged into a single chip.",
+      "image_queries": ["Pentium 4", "Pentium", "chipset"]
+    },
+    {
+      "heading": "The chipset today",
+      "caption": "One chipset today handles USB, storage and slower expansion lanes.",
+      "narration": "Today, a typical desktop board has one chipset, often called the platform controller hub. The CPU connects to it over a dedicated link. The chipset provides extra USB ports, extra SATA and network connections, and the slower PCIe lanes for things like Wi-Fi cards and sound cards. Intel and AMD group their chipsets into tiers: budget, mainstream and high-end, like the B and Z series for Intel, or B and X for AMD. Higher tiers usually unlock overclocking, more lanes and faster links between CPU and chipset.",
+      "image_queries": ["chipset", "motherboard", "ASUS motherboard"]
+    },
+    {
+      "heading": "PCIe lanes: who gets what",
+      "caption": "The CPU and chipset split PCIe lanes; some slots share bandwidth.",
+      "narration": "PCI Express lanes are the highways that connect the CPU and chipset to devices. A graphics card usually uses sixteen lanes straight from the CPU. An NVMe SSD often uses four CPU lanes as well. The chipset contributes its own lanes for everything else. On many boards, plugging a card into a second large slot either shares lanes with the first or routes through the chipset, which can be slower. That is why your manual has a table showing which slots and drives share bandwidth. Reading that table can save you from a surprise bottleneck later.",
+      "image_queries": ["PCIe", "GeForce", "Radeon"]
+    },
+    {
+      "heading": "Socket and VRM",
+      "caption": "The socket must match the CPU; the VRM feeds it steady low voltage.",
+      "narration": "Two parts on the board deserve special attention. First, the CPU socket. Its pin pattern and mounting are specific to a family of processors, so an AMD board will not take an Intel chip, and even within one brand, generations can differ. Second, the VRM, the voltage regulator module. It sits between the twelve-volt power connector and the CPU socket, stepping voltage down to roughly one volt at very high current. A stronger VRM with more phases and better cooling handles power-hungry processors more steadily.",
+      "image_queries": ["CPU socket", "VRM motherboard", "motherboard CPU socket"]
+    },
+    {
+      "heading": "Storage, USB and firmware",
+      "caption": "Check M.2 slots, USB ports and UEFI firmware support before buying.",
+      "narration": "The chipset also decides what storage and ports you get. Need two fast NVMe drives? Check whether the board has two M.2 slots and whether both run at full speed. Need lots of USB ports or a fast USB-C port? That is a chipset and controller feature too. The board also holds the firmware, now usually UEFI, stored in a flash chip and sometimes called the BIOS. Firmware updates from the board maker fix bugs and add support for newer CPUs.",
+      "image_queries": ["M.2 SSD", "NVMe SSD", "SSD"]
+    },
+    {
+      "heading": "Choosing a board that fits",
+      "caption": "Match the socket, chipset, slots and ports to the parts you plan to use.",
+      "narration": "So how do you choose? Start with the CPU socket and chipset that match your processor. Then count what you need: memory slots, M.2 slots, SATA ports, USB ports and PCIe slots. Think about size and cooling as well, since small boards and compact cases can limit which graphics cards fit. Finally, read the manual and reviews for the VRM quality and memory support. A board does not make your PC faster by itself, but a well chosen one lets every other part run at its best.",
+      "image_queries": ["ASUS motherboard", "motherboard", "motherboard CPU socket"]
+    }
+  ]
+}
