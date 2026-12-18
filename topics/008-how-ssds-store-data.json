@@ -1,0 +1,69 @@
+{
+  "slug": "how-ssds-store-data",
+  "title": "How Do SSDs Store Data Without Moving Parts?",
+  "thumbnail_text": "SSD vs HDD\nEXPLAINED",
+  "thumbnail_query": "solid-state drive",
+  "summary": "How a solid-state drive stores your files in flash memory: NAND cells, pages and erase blocks, the SSD controller, wear leveling, TRIM, and why a full SSD slows down.",
+  "tags": [
+    "ssd",
+    "solid state drive",
+    "nand flash",
+    "how ssds work",
+    "trim",
+    "wear leveling",
+    "hdd vs ssd",
+    "storage",
+    "pc hardware",
+    "linux"
+  ],
+  "hashtags": ["#SSD", "#PCHardware", "#Storage"],
+  "sources": [
+    {"label": "Wikipedia: Solid-state drive", "url": "https://en.wikipedia.org/wiki/Solid-state_drive"},
+    {"label": "Wikipedia: Flash memory", "url": "https://en.wikipedia.org/wiki/Flash_memory"},
+    {"label": "Wikipedia: Trim (computing)", "url": "https://en.wikipedia.org/wiki/Trim_(computing)"}
+  ],
+  "sections": [
+    {
+      "heading": "Two very different drives",
+      "caption": "Hard drives move a head over spinning platters. SSDs have no moving parts.",
+      "narration": "Inside a hard disk drive, data lives on spinning magnetic platters, and a mechanical arm has to physically move a tiny head over the right spot. That takes milliseconds, which is an eternity for a modern processor. A solid-state drive has no moving parts at all. It stores your data as electrical charge inside flash memory chips. There is no platter to spin up and no head to move, so a request can be answered in microseconds instead of milliseconds.",
+      "image_queries": ["hard disk drive", "HDD", "solid-state drive"]
+    },
+    {
+      "heading": "How a flash cell works",
+      "caption": "SLC holds one bit per cell. TLC holds three. QLC holds four.",
+      "narration": "A flash cell is a tiny transistor that can trap electrons in an insulated layer. The charge changes how much voltage it takes to turn the transistor on. With one bit per cell, that is enough: charged means zero, empty means one. That is called SLC. Modern drives pack in more bits per cell. TLC stores three bits by holding eight different voltage levels, and QLC stores four bits with sixteen levels. More bits per cell means cheaper, denser storage, but the levels are closer together, so it is slower and wears out sooner.",
+      "image_queries": ["flash memory chip", "flash memory", "SD card"]
+    },
+    {
+      "heading": "Pages and erase blocks",
+      "caption": "Flash writes in small pages, but can only erase in big blocks.",
+      "narration": "Flash memory has an unusual rule. Data is written in small chunks called pages, usually four to sixteen kilobytes each, but it can only be erased in much larger groups called blocks. To make things harder, you cannot simply overwrite a page. New data must go into a fresh page, and the old one is marked as garbage. Only when a whole block is full of dead pages can the drive erase it and reuse it. This mismatch between writing small and erasing big is why an SSD needs a clever controller.",
+      "image_queries": ["SATA SSD", "solid-state drive", "SSD"]
+    },
+    {
+      "heading": "The controller and its map",
+      "caption": "The controller translates disk addresses into real flash locations.",
+      "narration": "Every SSD has a controller, a small processor that runs the show. It keeps a map that translates the addresses your operating system asks for into the physical flash locations where the data really lives. When you save a file, the controller finds free pages, writes them, and updates the map. It also spreads writes across the whole drive so no single block gets hammered. That is wear leveling, and it is why the drive looks like a normal disk to your computer even though the layout underneath keeps changing.",
+      "image_queries": ["SSD", "M.2 SSD", "Crucial MX100 SSD"]
+    },
+    {
+      "heading": "TRIM and garbage collection",
+      "caption": "TRIM tells the SSD which pages are free so it can clean up early.",
+      "narration": "Here is a subtle problem. When you delete a file, your operating system marks those addresses as free, but the SSD does not know that. It would keep copying dead data around for nothing. So modern systems send a TRIM command that tells the drive which pages are no longer needed. The controller then cleans them up in the background, a process called garbage collection. With TRIM, the drive always has empty blocks ready to write to, and a deleted file really is gone.",
+      "image_queries": ["M.2 SSD", "M.2 NVMe", "SSD"]
+    },
+    {
+      "heading": "Why SSDs slow down when full",
+      "caption": "Fewer free blocks means more erasing before every write.",
+      "narration": "An SSD is fastest when it has plenty of empty blocks, because writing into an already erased block is quick. As the drive fills up, the controller has fewer free blocks. It has to erase blocks before it can write, and those erases take time. Large sustained writes also fill the fast cache buffer that many drives use to hide latency. That is why a drive that is ninety-five percent full can feel much slower than the same drive at half capacity. Leaving some free space keeps an SSD responsive.",
+      "image_queries": ["Samsung SSD 840", "Crucial MX100 SSD", "SSD"]
+    },
+    {
+      "heading": "What it means when you buy one",
+      "caption": "SATA tops out near 600 MB/s. NVMe can reach several GB/s.",
+      "narration": "When you shop for an SSD, the interface matters more than the raw capacity number. SATA drives top out around six hundred megabytes per second, while NVMe drives connect straight to the PCI Express bus and can move several gigabytes per second. For everyday use, the bigger difference is usually random access, which is where flash shines over any spinning disk. And unlike a hard drive, an SSD does not care about shocks or orientation. It is simply faster, quieter, and more durable.",
+      "image_queries": ["M.2 SSD", "solid-state drive", "Samsung SSD 840"]
+    }
+  ]
+}
