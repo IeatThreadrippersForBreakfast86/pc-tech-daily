@@ -1,0 +1,71 @@
+{
+  "slug": "linux-command-line-basics",
+  "title": "Linux Command Line Basics: The Shell in Plain English",
+  "thumbnail_text": "LINUX COMMAND\nLINE BASICS",
+  "thumbnail_query": "linux terminal",
+  "summary": "A beginner-friendly tour of the Linux command line: the shell, pwd, ls and cd, pipes, redirection, grep, less, and manual pages.",
+  "tags": [
+    "linux command line",
+    "linux terminal",
+    "bash",
+    "shell",
+    "linux for beginners",
+    "grep",
+    "unix pipes",
+    "linux tutorial",
+    "command line",
+    "linux"
+  ],
+  "hashtags": ["#Linux", "#CommandLine", "#Bash"],
+  "sources": [
+    {"label": "Bash Reference Manual (Chet Ramey)", "url": "https://tiswww.case.edu/php/chet/bash/bashtop.html"},
+    {"label": "Wikipedia: Bash (Unix shell)", "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)"},
+    {"label": "Wikipedia: Pipeline (Unix)", "url": "https://en.wikipedia.org/wiki/Pipeline_(Unix)"},
+    {"label": "Wikipedia: grep", "url": "https://en.wikipedia.org/wiki/Grep"},
+    {"label": "man7.org: man(1) manual page", "url": "https://man7.org/linux/man-pages/man1/man.1.html"}
+  ],
+  "sections": [
+    {
+      "heading": "The shell is a program",
+      "caption": "The shell reads your commands and runs other programs.",
+      "narration": "On Linux, the command line is not a scary special mode. It is just a program called a shell. The shell reads what you type, runs other programs for you, and shows their output. Bash is the most common one, and Zsh and Fish are popular alternatives. When you open a terminal, the shell prints a prompt. It might show your username, your computer's name, and your current folder. You type a command, press Enter, and the prompt comes back when the command is done.",
+      "image_queries": ["linux terminal", "Linux terminal screenshot", "Linux console"]
+    },
+    {
+      "heading": "Where am I? pwd, ls, cd",
+      "caption": "pwd, ls, cd: find your place and move around.",
+      "narration": "Three commands cover the basics of moving around. pwd prints the working directory, the folder you are currently inside. ls lists its contents; ls -l gives details and ls -a shows hidden files that start with a dot. cd changes directory, with cd dot dot going up one level and cd alone going to your home folder. The tilde character is shorthand for that home folder. Press Tab while typing a name, and the shell completes it for you, which saves time and prevents typos.",
+      "image_queries": ["Linux terminal screenshot", "Linux console", "Linux screenshot"]
+    },
+    {
+      "heading": "Making and moving files",
+      "caption": "mkdir, cp, mv, rm: small tools, no undo button.",
+      "narration": "To create a folder, use mkdir, and to copy a file, use cp. Moving or renaming is mv, and removing is rm. These commands are quiet, which is a surprise if you are used to a file manager. That quiet is on purpose: small tools that do one job and report only problems. Be careful with rm. It does not use a trash bin, and rm -r will delete a whole folder tree without asking. On a server, that is exactly why people check the path before they press Enter.",
+      "image_queries": ["Linux desktop screenshot", "Ubuntu 22.04 desktop", "KDE Plasma 6"]
+    },
+    {
+      "heading": "Pipes",
+      "caption": "Pipes: send one command's output into the next command.",
+      "narration": "The real power of the shell is joining programs together. The pipe symbol, a vertical bar, sends the output of one command into the input of another. For example, ls lists files, and wc -l counts lines. Put them together and you count files in a folder. Add sort and head and you can sort a list and keep only the first few lines. Each tool stays simple, and the pipe lets you build exactly the step you need without writing a program.",
+      "image_queries": ["linux terminal", "Linux console", "Linux terminal screenshot"]
+    },
+    {
+      "heading": "Redirection",
+      "caption": ">, >>, <: send output to files and read input from them.",
+      "narration": "Pipes connect commands to each other. Redirection connects commands to files. A single greater-than sign sends output to a file and replaces what was there. Two greater-than signs append to the end instead. A less-than sign feeds a file in as input. And a two followed by a greater-than sign captures errors, so you can keep normal output clean. This is how people save logs, build a file from several commands, or quietly discard messages they do not need.",
+      "image_queries": ["Linux terminal screenshot", "Linux desktop screenshot", "Linux console"]
+    },
+    {
+      "heading": "grep and less",
+      "caption": "grep finds lines. less reads long files without editing them.",
+      "narration": "Two tools you will use constantly are grep and less. grep searches text for a pattern and prints matching lines. It can search a file, or the output of another command coming through a pipe. For example, piping a long listing into grep finds files with a word in their name. less shows a large file one screen at a time, with arrow keys to scroll and a slash to search inside it. Unlike a text editor, less cannot change the file, which makes it safe for reading logs.",
+      "image_queries": ["Linux console", "Linux terminal screenshot", "Linux screenshot"]
+    },
+    {
+      "heading": "man pages and good habits",
+      "caption": "man command: the manual is built into the system.",
+      "narration": "Every command has a manual page. Type man followed by the command name and you get its options and examples. It opens in less, so the same scrolling and searching keys work. If you forget what a command does, check the manual before searching the web. And build a few habits. Press Tab to complete, use the up arrow to recall earlier commands, and read a command line before you run it. The command line is fast because it is predictable, and a little care keeps it safe.",
+      "image_queries": ["shell prompt", "Linux terminal screenshot", "linux terminal"]
+    }
+  ]
+}

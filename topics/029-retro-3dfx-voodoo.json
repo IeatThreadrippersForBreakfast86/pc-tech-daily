@@ -1,0 +1,70 @@
+{
+  "slug": "retro-3dfx-voodoo",
+  "title": "3dfx Voodoo: The Card That Made 3D Games Real",
+  "thumbnail_text": "3DFX VOODOO\nEXPLAINED",
+  "thumbnail_query": "Voodoo2",
+  "summary": "The story of 3dfx and its Voodoo graphics cards: hardware 3D, the Glide API, Voodoo 2 SLI, the fight with NVIDIA and ATI, and why 3dfx disappeared.",
+  "tags": [
+    "3dfx",
+    "voodoo graphics",
+    "voodoo 2",
+    "voodoo 3",
+    "glide api",
+    "sli",
+    "retro pc",
+    "gpu history",
+    "pc gaming history",
+    "3d graphics"
+  ],
+  "hashtags": ["#3dfx", "#RetroPC", "#PCGaming"],
+  "sources": [
+    {"label": "Wikipedia: 3dfx Interactive", "url": "https://en.wikipedia.org/wiki/3dfx_Interactive"},
+    {"label": "Wikipedia: Voodoo Graphics", "url": "https://en.wikipedia.org/wiki/Voodoo_Graphics"},
+    {"label": "Wikipedia: Glide API", "url": "https://en.wikipedia.org/wiki/Glide_API"},
+    {"label": "Wikipedia: Scan-Line Interleave (SLI)", "url": "https://en.wikipedia.org/wiki/Scan-Line_Interleave"}
+  ],
+  "sections": [
+    {
+      "heading": "Before 3D accelerators",
+      "caption": "3D games ran on the CPU until 3dfx shipped the Voodoo.",
+      "narration": "In the early nineteen nineties, a game like Doom or Quake ran entirely on the CPU. Drawing every textured wall was a job for software, and getting a smooth frame rate meant buying a faster processor. A few games had add-on graphics, but most handled three-dimensional scenes with clever tricks. Then in nineteen ninety-six, a small company called 3dfx released the Voodoo Graphics, a card that did the drawing in hardware. It was not a graphics card that also handled the two-dimensional Windows desktop. It was a purpose-built 3D accelerator that worked alongside your existing display card.",
+      "image_queries": ["3dfx Voodoo", "Voodoo2", "Voodoo3"]
+    },
+    {
+      "heading": "How the Voodoo drew a frame",
+      "caption": "Hardware rasterization: texture mapping, z-buffer, and high frame rates.",
+      "narration": "The Voodoo worked by taking triangles from the game and turning them into pixels. It handled texture mapping, blending, and a depth buffer, so near objects correctly covered far ones. Its frame buffer was a small amount of fast memory on the card, usually four megabytes. The key word is hardware: the CPU stopped drawing pixels and only sent geometry. The result was filtering, bilinear texture smoothing, and frame rates that looked impossible on the same machine a month earlier.",
+      "image_queries": ["Voodoo2", "3dfx Voodoo", "Voodoo3-3000"]
+    },
+    {
+      "heading": "Glide",
+      "caption": "Glide: a fast, 3dfx-only API that games loved.",
+      "narration": "3dfx gave developers a simple API called Glide. Instead of fighting with generic graphics interfaces, a game could call Glide directly and get predictable speed on Voodoo hardware. That is why so many games from the late nineties had a Glide option, and why patches added it later. Glide was closed to 3dfx cards, which helped 3dfx sell hardware but annoyed competitors and eventually became a weakness as Microsoft's Direct3D and OpenGL improved.",
+      "image_queries": ["3dfx voodoo2", "Voodoo3", "3dfx Voodoo"]
+    },
+    {
+      "heading": "Voodoo 2 and SLI",
+      "caption": "SLI: two Voodoo 2 cards drawing alternate scan lines.",
+      "narration": "The Voodoo 2 arrived in nineteen ninety-eight with faster memory, better image quality, and higher resolutions. It also introduced SLI, Scan Line Interleave. With a special cable, two Voodoo 2 cards could work together on the same frame, one drawing the odd screen lines and the other the even ones. That doubled fill rate in an era when fill rate was the bottleneck. The Voodoo 2 sold strongly and is often remembered as 3dfx at its peak.",
+      "image_queries": ["Voodoo2", "Voodoo3", "3dfx voodoo2"]
+    },
+    {
+      "heading": "The GPU arms race",
+      "caption": "NVIDIA's GeForce 256 and ATI's Radeon closed the gap.",
+      "narration": "3dfx had a strong lead, but the market was moving. NVIDIA shipped the Riva TNT and then, in nineteen ninety-nine, the GeForce 256, which it marketed as the first GPU, a graphics processing unit with hardware transform and lighting. ATI had the Radeon. These cards combined fast 3D with good 2D, supported Direct3D, and improved at every refresh. 3dfx's own Voodoo 3 was a capable card, but it lacked some features competitors offered and arrived late to the value market.",
+      "image_queries": ["NVIDIA Riva TNT", "Nvidia graphics card", "3dfx Voodoo 5500"]
+    },
+    {
+      "heading": "How 3dfx fell",
+      "caption": "Late cards, lost partners, and a move to NVIDIA.",
+      "narration": "Several decisions hurt 3dfx. It bought STB Systems, a card manufacturer, so it could sell cards directly, which upset its old partners. The Voodoo 4 and Voodoo 5 arrived late and were built on a chip called VSA-100, with the Voodoo 5 5500 using two chips on one board to compete. Meanwhile NVIDIA and ATI shipped newer designs more often. In December two thousand, 3dfx filed for bankruptcy, and its assets, including trademarks and patents, went to NVIDIA.",
+      "image_queries": ["3dfx Voodoo 5500", "Voodoo3", "3dfx Voodoo"]
+    },
+    {
+      "heading": "Legacy",
+      "caption": "The Voodoo proved dedicated graphics hardware was the future.",
+      "narration": "3dfx did not survive, but its influence did. SLI came back on NVIDIA cards for years. Glide survives in wrappers that let old games run on modern hardware. Voodoo cards are collectibles, and the Voodoo 2 is remembered as the card that brought real 3D to the home computer. Most of all, the Voodoo proved that dedicated graphics hardware was the future. Every GPU today, whether for games, video, or AI, is built on that same basic bet.",
+      "image_queries": ["3dfx voodoo2", "Voodoo3-3000", "3dfx Voodoo 5500"]
+    }
+  ]
+}
