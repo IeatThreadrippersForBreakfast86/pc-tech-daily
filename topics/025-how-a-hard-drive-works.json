@@ -1,0 +1,70 @@
+{
+  "slug": "how-a-hard-drive-works",
+  "title": "How a Hard Drive Works: Spinning Rust Explained",
+  "thumbnail_text": "HARD DRIVE\nEXPLAINED",
+  "thumbnail_query": "Seagate hard disk",
+  "summary": "A tour inside a mechanical hard drive: spinning platters, a flying read and write head, a moving actuator arm, and why these drives are still in data centers.",
+  "tags": [
+    "hard drive",
+    "hdd",
+    "hard disk drive",
+    "how hard drives work",
+    "platter",
+    "storage",
+    "pc hardware",
+    "linux",
+    "ssd vs hdd",
+    "data storage"
+  ],
+  "hashtags": ["#Storage", "#PCHardware", "#TechExplained"],
+  "sources": [
+    {"label": "Wikipedia: Hard disk drive", "url": "https://en.wikipedia.org/wiki/Hard_disk_drive"},
+    {"label": "Wikipedia: Disk platter", "url": "https://en.wikipedia.org/wiki/Disk_platter"},
+    {"label": "Wikipedia: S.M.A.R.T.", "url": "https://en.wikipedia.org/wiki/S.M.A.R.T."},
+    {"label": "Wikipedia: Shingled magnetic recording", "url": "https://en.wikipedia.org/wiki/Shingled_magnetic_recording"}
+  ],
+  "sections": [
+    {
+      "heading": "Spinning rust that refused to die",
+      "caption": "Hard drives still win on cost per terabyte, because they are mechanical.",
+      "narration": "Hard disk drives are old technology. The first ones appeared in the 1950s, and the basic design has not changed much since. Yet they are still everywhere: in data centers, in network attached storage, in backup boxes, and in the consoles and recorders people use every day. The reason is cost. No other technology stores terabytes as cheaply. A hard drive is also a mechanical device, one of the few moving parts left inside a modern computer, and that shapes everything about how it works.",
+      "image_queries": ["hard drive open", "hard disk interior", "Seagate hard disk"]
+    },
+    {
+      "heading": "Platters on a spindle",
+      "caption": "Platters coated in magnetic film spin thousands of times per minute.",
+      "narration": "Open a hard drive and the first thing you see is the platters: shiny circular disks stacked on a spindle. Each platter is coated with a thin magnetic film, and the spindle motor spins the stack at thousands of revolutions per minute. A laptop drive may spin at fifty-four hundred RPM while a desktop or server drive spins at seventy-two hundred. Each platter surface stores data in concentric circles called tracks. The data itself is written as tiny magnetic regions, each holding a zero or a one.",
+      "image_queries": ["ExcelStor hard disk", "hard disk interior", "Seagate hard disk"]
+    },
+    {
+      "heading": "The flying read and write head",
+      "caption": "The head flies nanometers above the platter and never touches it.",
+      "narration": "Above each platter surface floats a read and write head. It is tiny, and it does not touch the disk. The head rides on a cushion of air, just nanometers above the magnetic film, like a paper airplane skimming a runway. To write, it sends current through a tiny coil, which flips the magnetic direction of the bits beneath it. To read, it senses the magnetic fields of those bits as they pass and turns them back into electrical signals. The faster the platter spins, the more bits pass under the head every second.",
+      "image_queries": ["hard disk head", "hard disk platter", "Seagate hard disk"]
+    },
+    {
+      "heading": "The actuator arm",
+      "caption": "A voice coil motor swings the actuator arm to the right track.",
+      "narration": "All the heads sit at the ends of a set of arms called the actuator assembly. A voice coil motor swings the whole assembly back and forth, like a record player tone arm, but faster and far more precise. To move a head from one track to another, the controller sends a pulse of current through the coil, and the arm snaps to the new position and settles. That motion is called a seek. Because the heads are stacked together, one actuator moves every head on every platter at once.",
+      "image_queries": ["hard disk interior", "hard disk platter", "Seagate hard disk"]
+    },
+    {
+      "heading": "Tracks, sectors and latency",
+      "caption": "Seek time plus rotational latency makes random reads slow.",
+      "narration": "To read a file, the drive must do two things. First it seeks, moving the head to the correct track. Then it waits for the right sector to rotate underneath, which is rotational latency. Only then can the data stream past the head. That is why small random reads are slow while long sequential reads are fast. A drive spinning at seventy-two hundred RPM takes about eight milliseconds per full turn, so a seek plus a rotation adds up to milliseconds, while an SSD answers in microseconds.",
+      "image_queries": ["hard disk platter", "hard disk interior", "Seagate hard disk"]
+    },
+    {
+      "heading": "Why hard drives are still here",
+      "caption": "Hard drives remain the cheap way to store many terabytes.",
+      "narration": "Those milliseconds sound terrible next to an SSD, and for a boot drive they are. But hard drives never stopped improving. Helium sealed drives reduce turbulence, shingled magnetic recording packs tracks closer together, and multi-actuator designs move several arms at once. A modern drive can hold twenty terabytes or more, store it for years, and cost a fraction of a flash drive of the same size. That is why data centers use SSDs for hot data and hard drives for bulk storage, backups, and archives.",
+      "image_queries": ["Seagate hard drive", "hard disk interior", "Seagate hard disk"]
+    },
+    {
+      "heading": "Failure and the click of death",
+      "caption": "Clicking or grinding means stop using the drive and restore a backup.",
+      "narration": "Because a hard drive has moving parts, it can fail in ways an SSD cannot. A head crash happens when the head touches the platter, scraping off its magnetic coating. If the drive clicks rhythmically or grinds, stop using it. Bearing wear makes the spindle loud or slow to spin up. Electronics can fail too, and SMART tools can sometimes warn you first. Keep backups, check drive health on Linux with smartmontools, and never shake a laptop while it is writing.",
+      "image_queries": ["hard disk failure", "hard disk head", "hard disk interior"]
+    }
+  ]
+}

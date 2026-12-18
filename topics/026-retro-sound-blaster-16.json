@@ -1,0 +1,70 @@
+{
+  "slug": "retro-sound-blaster-16",
+  "title": "The Sound Blaster 16: How PC Audio Found Its Voice",
+  "thumbnail_text": "SOUND BLASTER\n16 EXPLAINED",
+  "thumbnail_query": "Sound Blaster 16",
+  "summary": "A look back at Creative Labs' Sound Blaster 16: the ISA sound card from 1992 that brought 16-bit stereo audio to PC games, and why its FM music and compatibility made it the standard.",
+  "tags": [
+    "sound blaster 16",
+    "sound blaster",
+    "creative labs",
+    "pc audio",
+    "retro pc",
+    "isa sound card",
+    "fm synthesis",
+    "opl3",
+    "dos gaming",
+    "pc hardware history"
+  ],
+  "hashtags": ["#RetroPC", "#PCGaming", "#SoundBlaster"],
+  "sources": [
+    {"label": "Wikipedia: Sound Blaster 16", "url": "https://en.wikipedia.org/wiki/Sound_Blaster_16"},
+    {"label": "Wikipedia: Sound Blaster", "url": "https://en.wikipedia.org/wiki/Sound_Blaster"},
+    {"label": "Wikipedia: Yamaha YMF262 (OPL3)", "url": "https://en.wikipedia.org/wiki/Yamaha_YMF262"},
+    {"label": "Wikipedia: AdLib", "url": "https://en.wikipedia.org/wiki/AdLib"}
+  ],
+  "sections": [
+    {
+      "heading": "Beeps, and little else",
+      "caption": "Early PCs had a tiny beep speaker and little else.",
+      "narration": "For most of the nineteen eighties, a personal computer had one voice, and it was a tiny speaker on the motherboard. It could beep, buzz, and with clever timing, play rough square-wave tunes. That was fine for spreadsheets and startup chimes, but it was not much of an experience for games. To hear anything better, you needed a dedicated sound card, and the one that came to define PC audio was Creative Labs' Sound Blaster. Its nineteen ninety-two follow-up, the Sound Blaster 16, became the card many people remember.",
+      "image_queries": ["PC speaker", "motherboard buzzer", "Sound Blaster 16"]
+    },
+    {
+      "heading": "The Sound Blaster line",
+      "caption": "The Sound Blaster 16 brought 16-bit stereo audio to the PC.",
+      "narration": "Creative Labs released the first Sound Blaster in nineteen eighty-nine. It was an eight-bit card that slotted into an ISA expansion slot, and it could play digitized sound and music. The Sound Blaster 16 arrived in nineteen ninety-two and upgraded the digital side to sixteen bits, hence the name. It could record and play back CD-quality stereo audio at forty-four point one kilohertz. For a PC of that era, that was a serious step up from the clicks, buzzes, and mono samples that came before.",
+      "image_queries": ["Sound Blaster 16", "Sound Blaster AWE32", "Creative Sound Blaster"]
+    },
+    {
+      "heading": "FM synthesis and the OPL3",
+      "caption": "Yamaha's OPL3 chip built game music from FM synthesis.",
+      "narration": "Music was handled by a Yamaha FM synthesis chip, the OPL3. FM synthesis builds sounds by combining simple waveforms, called operators, to imitate instruments. The OPL3 could drive stereo output and more channels than the earlier OPL2, and it could play tunes written for AdLib cards too. It was not a sampler: instruments were shaped by programming registers, not recorded. That gave games a recognizable sound, from punchy bass to thin brassy leads, and it is why so many nineties game soundtracks have that same character.",
+      "image_queries": ["Yamaha YMF262", "Yamaha OPL", "AdLib"]
+    },
+    {
+      "heading": "Real sampled audio",
+      "caption": "16-bit PCM samples made voices and effects sound clean.",
+      "narration": "The other half of the card was digital audio. The Sound Blaster 16 used sixteen-bit PCM samples, which means each moment of sound is stored as a number with sixteen bits of precision. That is enough to play a recorded voice, a drum loop, or a sound effect with much less noise than eight-bit audio. Games could mix sampled effects with FM music, and the SB16 could also record from a microphone or line input, with a CD-quality mode that made it useful for early music and voice work.",
+      "image_queries": ["Sound Blaster 16", "Sound Blaster X-Fi", "Sound Blaster AWE32"]
+    },
+    {
+      "heading": "The ISA bus behind it",
+      "caption": "ISA slot, IRQ and DMA: the Sound Blaster's lifeline.",
+      "narration": "The card connected to the motherboard through an ISA slot and talked to the CPU through I/O ports, an interrupt line, and a DMA channel. That sounds dry, but it mattered. Those settings, usually IRQ five and DMA one, had to be free of conflicts with other cards. Early Sound Blasters used physical jumpers to set them; later Sound Blaster 16 models offered Plug and Play. Many MS-DOS games asked you to choose a Sound Blaster port, IRQ, and DMA number before they would play a single note.",
+      "image_queries": ["ISA slot", "Sound Blaster AWE32", "Sound Blaster 16"]
+    },
+    {
+      "heading": "Compatibility is king",
+      "caption": "Games expected a Sound Blaster. Compatibility decided the market.",
+      "narration": "Why did this card win? Compatibility. For years, games simply shipped with a Sound Blaster option, and many expected a card to behave like one. AdLib compatibility covered FM music, and Sound Blaster compatibility covered digital effects. Programs could even detect the card's digital signal processor and pick a mode automatically. Competing cards advertised that they were Sound Blaster compatible, because that was the difference between a game with sound and a silent one.",
+      "image_queries": ["DOOM screenshot", "AdLib", "Sound Blaster 16"]
+    },
+    {
+      "heading": "MIDI, joysticks, and legacy",
+      "caption": "Game port, MIDI, and upgrades: the SB16's long tail.",
+      "narration": "The back of the card held a game port, a fifteen-pin connector for joysticks that could double as a MIDI interface for electronic instruments. Some models also had a header for a wavetable daughterboard, adding more realistic instruments. By the late nineties, cards like the Sound Blaster AWE32 and the PCI-based Sound Blaster Live were moving past the ISA bus. But the sixteen-bit Sound Blaster set the standard that PC games targeted for a decade. If you hear a DOS game in your memory, there is a good chance an OPL3 chip is playing it.",
+      "image_queries": ["MIDI connector", "Sound Blaster Live", "Sound Blaster X-Fi"]
+    }
+  ]
+}
