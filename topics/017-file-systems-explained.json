@@ -1,0 +1,73 @@
+{
+  "slug": "file-systems-explained",
+  "title": "File Systems Explained: ext4, Btrfs, XFS, FAT32 and NTFS",
+  "thumbnail_text": "FILE SYSTEMS\nEXPLAINED",
+  "thumbnail_query": "hard disk platter",
+  "summary": "What a file system actually does: inodes, directories, journaling, mount points and fragmentation, and how ext4, Btrfs, XFS, FAT32, exFAT and NTFS differ.",
+  "tags": [
+    "file system",
+    "ext4",
+    "btrfs",
+    "xfs",
+    "ntfs",
+    "fat32",
+    "exfat",
+    "linux filesystem",
+    "inode",
+    "journaling",
+    "pc hardware"
+  ],
+  "hashtags": ["#Linux", "#FileSystems", "#Tech"],
+  "sources": [
+    {"label": "Wikipedia: File system", "url": "https://en.wikipedia.org/wiki/File_system"},
+    {"label": "Wikipedia: Inode", "url": "https://en.wikipedia.org/wiki/Inode"},
+    {"label": "Wikipedia: ext4", "url": "https://en.wikipedia.org/wiki/Ext4"},
+    {"label": "Wikipedia: Btrfs", "url": "https://en.wikipedia.org/wiki/Btrfs"},
+    {"label": "Wikipedia: Journaling file system", "url": "https://en.wikipedia.org/wiki/Journaling_file_system"},
+    {"label": "Wikipedia: exFAT", "url": "https://en.wikipedia.org/wiki/ExFAT"}
+  ],
+  "sections": [
+    {
+      "heading": "What a file system is",
+      "caption": "A file system turns raw blocks into named files and folders.",
+      "narration": "A brand new SSD is just a huge grid of blocks that hold zeros and ones. It has no idea what a file, folder or name is. A file system is the set of rules and data structures that turns those raw blocks into something a computer can use: named files, directories, permissions, free space tracking, and a way to find data again. It also decides how bytes are laid out on the device, and how the operating system talks to it when you read or write.",
+      "image_queries": ["hard disk platter", "hard disk drive opened", "SSD"]
+    },
+    {
+      "heading": "Inodes: files without names",
+      "caption": "The inode holds metadata and block pointers, never the file name.",
+      "narration": "On Linux file systems, every file has an inode. The inode stores the metadata: the file type, permissions, owner, size, timestamps, and pointers to the data blocks on disk. It does not store the file name. Names live in directories, which are themselves files that map a name to an inode number. This is why a single file can have several names, called hard links, and why renaming a file is fast. It also explains why deleting a file that is still open in a program does not free its space until the program closes it.",
+      "image_queries": ["HDD", "hard disk", "USB flash drive"]
+    },
+    {
+      "heading": "Directories and paths",
+      "caption": "A directory is a file that maps names to inode numbers.",
+      "narration": "A directory is a special file that holds a list of names and inode numbers. That is the entire trick behind folders inside folders. The path slash home slash user slash notes dot txt is just a chain of lookups, one directory at a time. At the top of a Linux system is a single root directory, and every storage device is attached somewhere inside that tree, rather than getting its own drive letter like C or D.",
+      "image_queries": ["GNOME Disks", "USB flash drive", "SSD"]
+    },
+    {
+      "heading": "Journaling: surviving a crash",
+      "caption": "The journal logs changes first, so a crash does not corrupt the disk.",
+      "narration": "What happens if power cuts out in the middle of a write? Without help, the file system can be left half updated, with data structures that point at nothing. Journaling solves this. Before changing metadata, the file system writes its intentions to a journal, a reserved log. After a crash, it replays the journal and finishes or discards incomplete operations. ext4, XFS, Btrfs and NTFS all journal metadata in some form. That is the difference between a pause and a corrupted disk after a power failure.",
+      "image_queries": ["hard disk", "HDD", "hard disk drive"]
+    },
+    {
+      "heading": "ext4, Btrfs and XFS",
+      "caption": "ext4 is the safe default. Btrfs adds snapshots. XFS scales up.",
+      "narration": "On Linux, three file systems cover most machines. ext4 is the veteran default on many distros: simple, fast, well tested, with journaling and extents. XFS is strong on very large files and parallel storage and is the default on Red Hat and Fedora systems. Btrfs is the modern one, with checksums on data, snapshots, built-in RAID and transparent compression, and it is the default on openSUSE and Fedora Workstation. Each trades simplicity for features; ext4 is easiest to recover by hand, while Btrfs gives you powerful snapshots.",
+      "image_queries": ["SSD", "GParted", "KDE Partition Manager"]
+    },
+    {
+      "heading": "FAT32, exFAT and NTFS",
+      "caption": "FAT32 is universal but caps files at four gigabytes. exFAT lifts that cap.",
+      "narration": "Not every file system is for Linux. FAT32 is the simple, universally readable format used by EFI partitions, camera cards and USB sticks. It has no journal and cannot hold a file larger than four gigabytes. exFAT removes that size limit and is the common choice for large SD cards and external drives. NTFS is the native Windows file system, with journaling, permissions and compression. Linux can read and write all three, but only its own file systems support full Unix permissions and ownership.",
+      "image_queries": ["USB flash drive", "SSD", "HDD"]
+    },
+    {
+      "heading": "Mounting and fragmentation",
+      "caption": "Linux mounts file systems into one tree. SSDs barely care about fragmentation.",
+      "narration": "Linux attaches a file system to the directory tree with mount. The mount point is just a directory, and the list of file systems is kept in fstab so it happens at boot. Removing the device requires unmounting first. Fragmentation is the other practical issue. Hard drives slow down when files are split into scattered pieces, while SSDs use out-of-place writes and TRIM, so fragmentation matters much less. Keeping ten percent of a disk free lets the file system place new data more easily, on any drive.",
+      "image_queries": ["GParted", "KDE Partition Manager", "hard disk"]
+    }
+  ]
+}

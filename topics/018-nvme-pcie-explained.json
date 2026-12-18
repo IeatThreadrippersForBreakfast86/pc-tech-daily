@@ -1,0 +1,70 @@
+{
+  "slug": "nvme-pcie-explained",
+  "title": "NVMe and PCI Express Explained: Why M.2 SSDs Are So Fast",
+  "thumbnail_text": "NVME SSDs\nEXPLAINED",
+  "thumbnail_query": "NVMe SSD",
+  "summary": "How PCI Express lanes, SATA and NVMe fit together, why an NVMe SSD leaves SATA drives behind, what M.2 slots really are, and how to pick the right drive.",
+  "tags": [
+    "nvme",
+    "pcie",
+    "m.2 ssd",
+    "pci express",
+    "sata",
+    "ssd",
+    "storage",
+    "pc hardware",
+    "motherboard",
+    "upgrade"
+  ],
+  "hashtags": ["#NVMe", "#PCBuilding", "#PCHardware"],
+  "sources": [
+    {"label": "Wikipedia: NVM Express", "url": "https://en.wikipedia.org/wiki/NVM_Express"},
+    {"label": "Wikipedia: PCI Express", "url": "https://en.wikipedia.org/wiki/PCI_Express"},
+    {"label": "Wikipedia: M.2", "url": "https://en.wikipedia.org/wiki/M.2"},
+    {"label": "Wikipedia: Serial ATA", "url": "https://en.wikipedia.org/wiki/Serial_ATA"}
+  ],
+  "sections": [
+    {
+      "heading": "The old storage bottleneck",
+      "caption": "SATA was built for hard drives, not for fast flash memory.",
+      "narration": "For years, storage was the slowest part of a fast PC. A SATA SSD is already far quicker than a hard drive, but it still talks over the Serial ATA interface, which was designed for spinning disks. SATA tops out around six gigabits per second, and after encoding overhead a real drive gets roughly half a gigabyte per second. Worse, the protocol carries a single command queue with thirty-two entries. It was built for one slow platter, not for flash memory that can answer many requests at once.",
+      "image_queries": ["SATA cable", "SSD", "M.2 SSD"]
+    },
+    {
+      "heading": "PCI Express lanes and generations",
+      "caption": "Each PCIe generation roughly doubles the speed of every lane.",
+      "narration": "PCI Express is the high-speed bus inside your PC. It is made of lanes, and each lane is a pair of wires, one direction each. Lanes come in links of one, four, eight or sixteen. Each generation roughly doubles the speed per lane: PCIe 3.0 gives about one gigabyte per second per lane, 4.0 about two, and 5.0 about four. A modern desktop CPU has around twenty lanes to share, and the graphics card usually takes sixteen of them. Motherboard slots connect to those lanes, some through the chipset.",
+      "image_queries": ["PCIe slot", "PCI Express", "ASUS motherboard"]
+    },
+    {
+      "heading": "What NVMe actually is",
+      "caption": "NVMe is a protocol for flash over PCIe, not a connector.",
+      "narration": "NVMe stands for Non-Volatile Memory Express. It is not a connector and not a cable. It is a protocol, a set of rules for how a computer talks to flash storage over PCI Express. Instead of one slow queue, NVMe defines many deep queues, up to sixty-four thousand queues with sixty-four thousand commands each, and it handles reads and writes in parallel. It was designed from the start for solid state memory, with low latency and direct paths through the CPU, and the driver is simple enough to run in a few CPU cycles.",
+      "image_queries": ["NVMe SSD", "PCIe SSD", "NVMe"]
+    },
+    {
+      "heading": "Why NVMe is so fast",
+      "caption": "Four PCIe lanes, deep queues, and a direct path to the CPU.",
+      "narration": "Put those pieces together and the speed makes sense. An NVMe drive sits on PCI Express lanes, often four of them, so data moves directly to the CPU without the old storage controller in the middle. Where SATA allowed about thirty-two pending commands, NVMe allows thousands, so the drive stays busy. Real drives now reach several gigabytes per second and handle huge numbers of random reads per second. That is why an NVMe boot drive loads applications faster and handles large files, databases and game assets better than SATA.",
+      "image_queries": ["PCIe SSD", "NVMe SSD", "M.2 SSD"]
+    },
+    {
+      "heading": "M.2: a slot, not a protocol",
+      "caption": "An M.2 slot can run SATA or NVMe. Check the key and the spec sheet.",
+      "narration": "This is the part that confuses almost everyone. M.2 is just a small slot on the motherboard, and the same slot can carry different protocols. An M.2 drive can use NVMe over PCIe, or it can be a SATA drive in an M.2 shape. They look almost identical. Keying, the notch in the connector, is one clue: most NVMe drives are M-key, while some SATA ones are B plus M. Always check the spec sheet for NVMe or PCIe, and check which M.2 slots on your board support which.",
+      "image_queries": ["M.2 SSD", "PCIe SSD", "NVMe SSD"]
+    },
+    {
+      "heading": "Lanes, slots and sharing",
+      "caption": "M.2 slots borrow lanes. Some share them with SATA ports or slots.",
+      "narration": "M.2 slots borrow PCI Express lanes from the CPU or the chipset, typically four. On many boards, using an M.2 slot disables some SATA ports or shares bandwidth with a second graphics slot, and the manual has a table that shows exactly which. A PCIe 4.0 drive works in a 3.0 slot at 3.0 speed, and a 5.0 drive in a 4.0 slot likewise. For most desktops, one fast NVMe boot drive plus an M.2 or SATA drive for bulk storage gets the best balance.",
+      "image_queries": ["PCIe slot", "ASUS motherboard", "motherboard"]
+    },
+    {
+      "heading": "What to buy",
+      "caption": "A good PCIe 3.0 or 4.0 NVMe drive is plenty for most people.",
+      "narration": "For everyday use and gaming, a good PCIe 3.0 or 4.0 NVMe drive is plenty; sequential speed differences are hard to feel, while random access and a healthy amount of free space matter more. PCIe 5.0 drives are faster on paper but run hotter and cost more. Avoid the tiny M.2 SATA drives if you expected NVMe speed. And check for DRAM cache and endurance ratings if you write a lot. NVMe and PCI Express are the reason a modern PC feels instant, and now you know how the pieces connect.",
+      "image_queries": ["PCIe SSD", "M.2 SSD", "NVMe SSD"]
+    }
+  ]
+}
