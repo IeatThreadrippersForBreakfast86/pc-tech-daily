@@ -1,0 +1,70 @@
+{
+  "slug": "retro-intel-4004",
+  "title": "Intel 4004: The First Single-Chip Microprocessor",
+  "thumbnail_text": "INTEL 4004\nEXPLAINED",
+  "thumbnail_query": "Intel 4004",
+  "summary": "How Intel's 4004, born from a 1971 calculator project, put a complete processor on one chip and started the microprocessor era.",
+  "tags": [
+    "intel 4004",
+    "microprocessor",
+    "intel",
+    "computer history",
+    "retro computing",
+    "busicom",
+    "federico faggin",
+    "4-bit cpu",
+    "cpu history",
+    "mcs-4"
+  ],
+  "hashtags": ["#Intel4004", "#ComputerHistory", "#Microprocessor"],
+  "sources": [
+    {"label": "Wikipedia: Intel 4004", "url": "https://en.wikipedia.org/wiki/Intel_4004"},
+    {"label": "Wikipedia: Intel 8008", "url": "https://en.wikipedia.org/wiki/Intel_8008"},
+    {"label": "Wikipedia: Federico Faggin", "url": "https://en.wikipedia.org/wiki/Federico_Faggin"},
+    {"label": "Wikipedia: Busicom", "url": "https://en.wikipedia.org/wiki/Busicom"}
+  ],
+  "sections": [
+    {
+      "heading": "The calculator problem",
+      "caption": "Busicom wanted a calculator. Intel proposed a general-purpose chip.",
+      "narration": "By the late nineteen sixties, a Japanese company called Busicom wanted to build a new desktop calculator. Its engineers designed a complex set of chips, one for each job, and asked Intel to make them. Intel engineer Ted Hoff thought there was a better way. Instead of many custom chips, he proposed a small general-purpose processor: one chip that could run programs held in memory. That idea became the Intel 4004, released in nineteen seventy-one, the first commercial single-chip microprocessor.",
+      "image_queries": ["Intel 4004", "Intel D4004", "Intel 4004 chip"]
+    },
+    {
+      "heading": "One chip did the work of many",
+      "caption": "The 4004: about 2,300 transistors on one chip, in 1971.",
+      "narration": "Before the 4004, a processor needed several chips: arithmetic units, registers, and control logic all on separate packages. The 4004 put all of it on one piece of silicon in a sixteen-pin package. It held about twenty-three hundred transistors and ran at a clock rate up to seven hundred and forty kilohertz. It worked on four-bit numbers, which suited a calculator, and it was built in a ten-micrometer process, where features were measured in micrometers rather than nanometers. Compared with a modern CPU, it is almost unimaginably small.",
+      "image_queries": ["Intel D4004", "Intel 4004 chip", "Intel 4004"]
+    },
+    {
+      "heading": "The 4001, 4002, and 4003",
+      "caption": "The MCS-4 family: 4001 ROM, 4002 RAM, 4003 shift register.",
+      "narration": "A processor alone does nothing, so Intel surrounded it with a family of support chips. The 4001 was a read-only memory holding four hundred and nine six bits of program, and the 4002 was a small random-access memory. The 4003 was a shift register that let the CPU talk to the outside world, such as a keyboard or a display. Together they formed the MCS-4 chip set. Busicom built its calculator with it, and Intel later bought back the rights to sell the family to anyone.",
+      "image_queries": ["Intel 4001", "Intel 4004 chip", "Intel 4002"]
+    },
+    {
+      "heading": "A small team and a big idea",
+      "caption": "Federico Faggin, Ted Hoff, Stan Mazor and Masatoshi Shima.",
+      "narration": "The design came together quickly. Federico Faggin, who had developed silicon gate technology, joined Intel and turned the architecture into working silicon in a matter of months. Stanley Mazor and Masatoshi Shima, who had come from Busicom, worked on the instruction set and logic design, with Ted Hoff's original architecture as the starting point. The 4004 had a compact instruction set of forty-five instructions and a simple stack, using separate address and data paths through what is called a Harvard architecture.",
+      "image_queries": ["Intel 4004", "Intel 4004 chip", "Intel D4004"]
+    },
+    {
+      "heading": "From 4004 to 4040, 8008, and 8080",
+      "caption": "4004 to 4040, 8008, and 8080: the path toward x86.",
+      "narration": "The 4004 was quickly followed by the 4040, which added instructions and a little more capability. Then came the eight-bit 8008, designed for another customer, and the 8080 in nineteen seventy-four. The 8080 is the real turning point for the PC world: it inspired the Zilog Z80 and, through the 8086, the whole x86 family that still powers most desktop computers. So the line from a calculator chip to the processor in your workstation is surprisingly direct.",
+      "image_queries": ["Intel 4040", "Intel 8008", "Intel 8080"]
+    },
+    {
+      "heading": "Why the 4004 was a big deal",
+      "caption": "A general-purpose chip: new behavior came from new software.",
+      "narration": "The 4004 showed that a single chip could be a general-purpose computer, not a fixed circuit for one product. That changed the economics of electronics. Instead of designing new hardware for each device, engineers could write software for a standard chip and put it in anything: calculators, traffic lights, microwave ovens, arcade games, industrial controllers. Microprocessors made the embedded computing boom possible, and that boom quietly put tiny computers into almost every device around you.",
+      "image_queries": ["Intel 4004", "Intel 8086", "microprocessor"]
+    },
+    {
+      "heading": "Still a legend",
+      "caption": "One small chip, one big question: what can software do?",
+      "narration": "Intel marked the anniversary with a commemorative clock and keeps the 4004 story alive in museums and archives. Original chips are collector items, and a working 4004 board is a favorite project for retro computing fans. Its legacy is less about raw performance and more about the question it answered. Can one small chip be made to do anything, if you change the program? Every processor you use today is a much larger yes to exactly that question.",
+      "image_queries": ["Intel D4004", "Intel 4004 chip", "microprocessor"]
+    }
+  ]
+}

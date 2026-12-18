@@ -1,0 +1,70 @@
+{
+  "slug": "retro-commodore-64",
+  "title": "Commodore 64: Why the Best-Selling Computer Still Matters",
+  "thumbnail_text": "COMMODORE 64\nEXPLAINED",
+  "thumbnail_query": "Commodore 64",
+  "summary": "Inside the 1982 Commodore 64: its MOS 6510 processor, 64 KB of RAM, the VIC-II graphics chip, the SID sound chip, and the slow but beloved 1541 floppy drive.",
+  "tags": [
+    "commodore 64",
+    "c64",
+    "retro computer",
+    "mos 6510",
+    "vic-ii",
+    "sid chip",
+    "commodore 1541",
+    "8-bit computer",
+    "computer history",
+    "retro gaming"
+  ],
+  "hashtags": ["#RetroComputing", "#Commodore64", "#8Bit"],
+  "sources": [
+    {"label": "Wikipedia: Commodore 64", "url": "https://en.wikipedia.org/wiki/Commodore_64"},
+    {"label": "Wikipedia: MOS Technology 6510", "url": "https://en.wikipedia.org/wiki/MOS_Technology_6510"},
+    {"label": "Wikipedia: MOS Technology VIC-II", "url": "https://en.wikipedia.org/wiki/MOS_Technology_VIC-II"},
+    {"label": "Wikipedia: MOS Technology SID", "url": "https://en.wikipedia.org/wiki/MOS_Technology_SID"}
+  ],
+  "sections": [
+    {
+      "heading": "A computer for everyone",
+      "caption": "The Commodore 64: a full computer for the price of a console.",
+      "narration": "In nineteen eighty-two, Commodore released a home computer that cost about the same as a game console. It was the Commodore 64, named for its sixty-four kilobytes of RAM. A typical PC of the day cost far more. It plugged straight into a television, started in under two seconds, and asked for no setup at all. Over its life it sold somewhere between twelve and seventeen million units, and it became the best-selling single computer model of all time.",
+      "image_queries": ["Commodore 64", "Commodore 64C", "Commodore 64 joystick"]
+    },
+    {
+      "heading": "The 6510 and 64K of RAM",
+      "caption": "A 6510 CPU at 1 MHz could address all 64 KB directly.",
+      "narration": "At the center is the MOS 6510, a cousin of the 6502 running at just under one megahertz. It is an eight-bit processor with a sixteen-bit address bus, which is exactly enough to reach sixty-four kilobytes of memory. The 6510 added a small bonus: a built-in input and output port used for bank switching. That let the system hide BASIC and parts of the operating system, called the KERNAL, from a program so games and demos could use almost the whole sixty-four kilobytes for themselves.",
+      "image_queries": ["MOS 6510", "C64 motherboard", "Commodore 64"]
+    },
+    {
+      "heading": "VIC-II: graphics out of nothing",
+      "caption": "VIC-II: built-in sprites, scrolling, and clever raster tricks.",
+      "narration": "Video came from a custom chip called the VIC-II. It handled forty-column text and several graphics modes, and it had hardware sprites: small movable objects that could be drawn on top of the screen without the CPU copying pixels. With smooth scrolling and raster effects, programmers made the machine do things that looked impossible for the price. The VIC-II shared memory with the CPU, so timing mattered, and expert coders used tricks like opening borders or splitting the screen into different modes on the fly.",
+      "image_queries": ["Commodore 64", "C64 motherboard", "Commodore 64C"]
+    },
+    {
+      "heading": "SID: sound with character",
+      "caption": "SID: three voices that defined a generation of game music.",
+      "narration": "Sound was handled by the SID, the Sound Interface Device. It had three voices, each able to produce several waveforms and pass through filters, envelopes, and ring modulation. On paper it was a simple synthesizer. In practice, musicians and coders pushed it far past its specs, using rapid register changes to create drums, speech, and layered music that sounds richer than three channels should allow. Songs written for the SID are still remixed today, and the chip itself is prized by hardware collectors.",
+      "image_queries": ["MOS 6581 SID", "Commodore 64", "Commodore 64C"]
+    },
+    {
+      "heading": "The 1541 floppy drive",
+      "caption": "The 1541 floppy drive: slow, noisy, and unforgettable.",
+      "narration": "Storage was a five-and-a-quarter-inch floppy drive, usually the Commodore 1541. It was not fast. The drive had its own processor and memory, and the serial cable was simple, so a program could not load quickly, especially when copy protection slowed it down further. Fast loaders, cartridges, and later drives with JiffyDOS fixed some of this. Still, the ritual of loading from disk, waiting, and hearing the drive chatter is part of why many people remember the machine so fondly.",
+      "image_queries": ["Commodore 64 floppy", "Commodore 64 joystick", "Commodore 64"]
+    },
+    {
+      "heading": "Plug in and type",
+      "caption": "BASIC in ROM: switch on, then start typing programs.",
+      "narration": "Turn on the computer and you get a ready prompt. BASIC is built into ROM, along with the KERNAL, the core routines for keyboard input, screen output, and disk access. That means you can start writing a program immediately, with no operating system to load and no disk needed. The BASIC was slow and limited, and serious programmers mostly wrote assembly, or bought a compiled language. But for a kid in the eighties, that blinking cursor was an open invitation to learn how computers work.",
+      "image_queries": ["Commodore 64", "Commodore 64C", "Commodore 64 joystick"]
+    },
+    {
+      "heading": "Why it still matters",
+      "caption": "Forty years later, people still write new software for the C64.",
+      "narration": "The Commodore 64 stayed in production until nineteen ninety-four and left a deep mark on games, music, and demoscene culture. Today there is still an active community: emulators on every platform, new games, modern flash carts, and hardware repairs for machines that are over forty years old. It is a reminder that a great computer is not about raw speed. The sixty-four found the right mix of price, capability, and openness, and that mix is why people are still writing new code for it today.",
+      "image_queries": ["Commodore 64C", "Commodore 64 joystick", "Commodore 64"]
+    }
+  ]
+}
