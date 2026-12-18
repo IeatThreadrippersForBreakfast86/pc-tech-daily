@@ -1,0 +1,70 @@
+{
+  "slug": "what-is-a-linux-distribution",
+  "title": "What Is a Linux Distribution? Debian, Fedora, Arch and More",
+  "thumbnail_text": "LINUX\nDISTROS",
+  "thumbnail_query": "Ubuntu desktop",
+  "summary": "What really makes a Linux distribution: the shared kernel, the userland, the package manager and the desktop, plus how Debian, Ubuntu, Fedora, Arch and Mint differ and how to pick one.",
+  "tags": [
+    "linux distribution",
+    "linux distro",
+    "ubuntu",
+    "debian",
+    "fedora",
+    "arch linux",
+    "linux mint",
+    "package manager",
+    "linux for beginners",
+    "pc hardware"
+  ],
+  "hashtags": ["#Linux", "#Ubuntu", "#OpenSource"],
+  "sources": [
+    {"label": "Wikipedia: Linux distribution", "url": "https://en.wikipedia.org/wiki/Linux_distribution"},
+    {"label": "Wikipedia: Package manager", "url": "https://en.wikipedia.org/wiki/Package_manager"},
+    {"label": "Wikipedia: Rolling release", "url": "https://en.wikipedia.org/wiki/Rolling_release"},
+    {"label": "Wikipedia: Ubuntu", "url": "https://en.wikipedia.org/wiki/Ubuntu"}
+  ],
+  "sections": [
+    {
+      "heading": "What makes a distro a distro",
+      "caption": "A distro is the Linux kernel plus everything around it.",
+      "narration": "When people say they use Linux, they almost never mean just the kernel. They mean a Linux distribution, or distro for short. A distro is a complete operating system built around the Linux kernel: the kernel itself, the command line tools, system libraries, a desktop, an installer, and a way to install and update software. Hundreds of distros exist, but they all share that same kernel core. What differs is everything stacked on top, and the choices made about how it is put together and who it is for.",
+      "image_queries": ["Ubuntu desktop", "Linux desktop", "GNOME desktop"]
+    },
+    {
+      "heading": "The kernel is the shared core",
+      "caption": "Almost every distro starts from the same Linux kernel.",
+      "narration": "Start at the bottom. The kernel is the program that talks to the hardware: the CPU scheduler, memory management, drivers, file systems, networking. It is the one piece nearly every distro takes from the same upstream project, the Linux kernel maintained by Linus Torvalds and thousands of contributors. Distros then pick a kernel version and sometimes add patches. That is why a driver fix or a security patch lands everywhere at once, even though each distro packages and tests it on its own schedule.",
+      "image_queries": ["GRUB boot", "boot menu", "systemd-boot"]
+    },
+    {
+      "heading": "The userland and the desktop",
+      "caption": "GNOME, KDE, Xfce: the desktop is where distros look different.",
+      "narration": "Above the kernel sits the userland: the C library, the shell, core command line utilities, and the desktop environment. This is where distros look very different. GNOME, KDE Plasma, Xfce and Cinnamon each offer their own take on windows, panels and settings. Underneath, most newer distros use systemd as the init system. And each distro bundles its own set of default applications, themes and installer, so two distros can share the same kernel and still feel like completely different products.",
+      "image_queries": ["KDE Plasma", "GNOME desktop", "Fedora Workstation desktop"]
+    },
+    {
+      "heading": "The package manager",
+      "caption": "APT, DNF, pacman: one tool installs and updates everything.",
+      "narration": "The feature that really defines a distro is its package manager. Software arrives in packages with dependencies listed, and the package manager installs them, checks signatures, and keeps track of every file. Debian and Ubuntu use APT and .deb packages. Fedora and Red Hat use DNF and .rpm files. Arch uses pacman and the Arch User Repository. Most also ship a graphical app store on top. One command to update everything at once is a big reason Linux is popular with people who maintain machines.",
+      "image_queries": ["GNOME Software", "Ubuntu Software", "sudo"]
+    },
+    {
+      "heading": "The big families",
+      "caption": "Debian, Ubuntu, Fedora, Arch and Mint are all relatives.",
+      "narration": "Most distros are relatives. Debian is famous for stability and its strict free software guidelines, and Ubuntu is built on Debian. Ubuntu adds its own installer, release schedule and support. Fedora is upstream of Red Hat Enterprise Linux and tends to ship newer technology early. Arch Linux is minimal and do it yourself, with the Arch Wiki as its unofficial manual. Linux Mint is built on Ubuntu or Debian and aims for a familiar desktop. Pick any one and you are still in the same family tree.",
+      "image_queries": ["Ubuntu desktop", "Fedora Workstation desktop", "Linux Mint"]
+    },
+    {
+      "heading": "LTS vs rolling release",
+      "caption": "LTS stays stable for years. Rolling ships new versions nonstop.",
+      "narration": "Distros also differ in how they deliver updates. Fixed release distros such as Ubuntu LTS and Debian Stable freeze versions for years and backport security fixes. That is boring in a good way, and it suits servers and work machines. Rolling release distros such as Arch and openSUSE Tumbleweed ship new versions continuously, so you always have the latest kernel and desktop, but you also get the occasional rough edge. Semi-rolling models sit in between, with fresh apps on a stable base, like Fedora and Linux Mint.",
+      "image_queries": ["Linux Mint", "Ubuntu 20.04", "KDE Plasma"]
+    },
+    {
+      "heading": "How to choose",
+      "caption": "Start with Ubuntu, Mint or Fedora. Move on when curious.",
+      "narration": "So how do you choose? If you are new, start with a popular, well supported distro: Ubuntu, Linux Mint or Fedora Workstation. Hardware support and forum answers are best there. On a server, choose Debian Stable or Ubuntu LTS. If you want to learn how Linux works, Arch or Gentoo will teach you fast, sometimes painfully. Check that your Wi-Fi, graphics card and printer work from a live USB first. And remember you can switch later: your files are just files.",
+      "image_queries": ["Ubuntu desktop", "Linux Mint", "GNOME desktop"]
+    }
+  ]
+}

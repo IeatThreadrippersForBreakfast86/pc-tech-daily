@@ -1,0 +1,69 @@
+{
+  "slug": "linux-permissions-explained",
+  "title": "Linux File Permissions Explained in 4 Minutes",
+  "thumbnail_text": "LINUX\nPERMISSIONS",
+  "thumbnail_query": "Linux terminal",
+  "summary": "A clear guide to Linux permissions: users and groups, owner/group/other, read-write-execute, chmod, chown, umask, sudo, and why 'permission denied' happens.",
+  "tags": [
+    "linux permissions",
+    "chmod",
+    "chown",
+    "linux tutorial",
+    "linux commands",
+    "umask",
+    "linux for beginners",
+    "sudo",
+    "file permissions",
+    "linux"
+  ],
+  "hashtags": ["#Linux", "#CommandLine", "#Sysadmin"],
+  "sources": [
+    {"label": "Wikipedia: Unix permissions", "url": "https://en.wikipedia.org/wiki/Unix_permissions"},
+    {"label": "Wikipedia: chmod", "url": "https://en.wikipedia.org/wiki/Chmod"},
+    {"label": "Wikipedia: umask", "url": "https://en.wikipedia.org/wiki/Umask"}
+  ],
+  "sections": [
+    {
+      "heading": "Who are you on this system?",
+      "caption": "Every file has an owner and a group. The mode says who may do what.",
+      "narration": "Every file on Linux belongs to a user and to a group. When you log in, you are a user with a numeric ID and at least one group. When you list a file in detail, you see three letters for the owner, three for the group, and three for everyone else. Together, those nine bits are the file mode. They answer one question for each kind of visitor: what may you do with this file? The kernel checks that answer every time you try.",
+      "image_queries": ["Linux terminal", "Linux console", "Linux"]
+    },
+    {
+      "heading": "Read, write, execute",
+      "caption": "On a directory, execute means you may pass through it.",
+      "narration": "For a regular file, read lets you see its contents, write lets you change them, and execute lets you run it as a program. A plain text file does not need execute; a compiled program does. For a directory, the letters mean something slightly different. Read lets you list the names inside. Write lets you create or delete entries. Execute, often called search, lets you pass through the directory to reach a file inside. That is why a directory with read but no execute shows names you cannot open.",
+      "image_queries": ["Linux laptop", "Linux console", "Linux command"]
+    },
+    {
+      "heading": "Reading ls -l",
+      "caption": "Nine letters, three groups: owner, group, then everyone else.",
+      "narration": "Here is a typical line from ls dash l: dash r w x r w dash r dash dash, one link, user matthew, group matthew, then the file name. The first character is the file type, a dash for a normal file or d for a directory. After it comes the owner's permissions, then the group's, then everyone else's. In this example, the owner can read, write, and execute, the group can read and write, and others can only read.",
+      "image_queries": ["Linux terminal", "Linux screenshot", "Debian"]
+    },
+    {
+      "heading": "chmod: changing the mode",
+      "caption": "Read is 4, write is 2, execute is 1. Add them for each group.",
+      "narration": "To change permissions, use chmod. You can use letters, like chmod u plus x script to let the owner execute a script, or g minus w to remove group write. You can also use an octal number. Each permission is a bit: read is four, write is two, execute is one. Add them up for each group. So seven means rwx, six means rw, five means r minus x, and four means r only. chmod 644 file sets read and write for the owner, and read only for everyone else. chmod 755 is the usual setting for scripts and directories.",
+      "image_queries": ["Linux terminal", "Linux console", "Linux command"]
+    },
+    {
+      "heading": "chown and groups",
+      "caption": "Only root can give a file to another user.",
+      "narration": "The owner and group can change too, with chown. Running sudo chown alice colon staff notes gives the file to user alice and group staff. Regular users can usually change the group of their own files only to a group they belong to, and they cannot give a file away to someone else. Only root, the administrator account, can reassign ownership freely. That is also why sudo exists: it runs a single command with root's power after checking that you are allowed to.",
+      "image_queries": ["Ubuntu 20.04", "Linux desktop", "GNOME Shell"]
+    },
+    {
+      "heading": "umask and default permissions",
+      "caption": "A umask of 022 turns new files into 644 and new folders into 755.",
+      "narration": "When a program creates a new file, it starts with a default mode, but the umask removes some bits. A typical umask of zero two two means new files are created as six six six minus zero two two, which gives six four four: owner read and write, group and others read only. New directories start from seven seven seven, which becomes seven five five. Run the command umask with no arguments to see yours. Change it in your shell profile if you want new files more private by default.",
+      "image_queries": ["Linux terminal", "Linux console", "Linux screenshot"]
+    },
+    {
+      "heading": "Why permission denied happens",
+      "caption": "Check the file, check its folder, then check who you are with id.",
+      "narration": "Permission denied almost always means one of three things. The user asking is not the owner or in the group, so the last three bits apply. Or the file has execute permission but the directory it lives in lacks execute, so the kernel cannot reach it. Or the file system itself is mounted read-only, like an NTFS drive or a system partition. Read the error, check ls dash l on the file and its folder, and check who you are with id. Usually the fix is a targeted chmod or a group membership change, not sudo on everything.",
+      "image_queries": ["Linux terminal", "Linux console", "Linux laptop"]
+    }
+  ]
+}
