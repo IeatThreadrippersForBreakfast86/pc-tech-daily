@@ -1,0 +1,69 @@
+{
+  "slug": "what-a-cpu-cache-does",
+  "title": "What Does a CPU Cache Actually Do?",
+  "thumbnail_text": "CPU CACHE\nEXPLAINED",
+  "thumbnail_query": "CPU die shot",
+  "summary": "A plain-English tour of the CPU cache: why processors need it, how a cache hit and a cache miss work, what L1, L2 and L3 do, and why cache-friendly code runs faster.",
+  "tags": [
+    "cpu cache",
+    "cache memory",
+    "l1 l2 l3 cache",
+    "cpu explained",
+    "how cpu works",
+    "pc hardware",
+    "linux",
+    "computer architecture",
+    "memory hierarchy",
+    "x3d v-cache"
+  ],
+  "hashtags": ["#PCHardware", "#CPU", "#ComputerScience"],
+  "sources": [
+    {"label": "Wikipedia: CPU cache", "url": "https://en.wikipedia.org/wiki/CPU_cache"},
+    {"label": "Wikipedia: Memory hierarchy", "url": "https://en.wikipedia.org/wiki/Memory_hierarchy"},
+    {"label": "Wikipedia: Cache replacement policies", "url": "https://en.wikipedia.org/wiki/Cache_replacement_policies"}
+  ],
+  "sections": [
+    {
+      "heading": "The memory wall",
+      "caption": "CPUs are far faster than main memory. The cache hides the gap.",
+      "narration": "Every instruction your processor runs starts with a simple hope: that the data it needs is already close by. And that hope is the whole reason a CPU has a cache. Here is the problem. A modern CPU core can finish an instruction in a fraction of a nanosecond. Main memory, the RAM sticks on your motherboard, takes around seventy to a hundred nanoseconds to answer. That gap is called the memory wall, and the cache is how processors climb over it.",
+      "image_queries": ["CPU die shot", "AMD Ryzen processor", "Intel CPU die"]
+    },
+    {
+      "heading": "A small, very fast memory",
+      "caption": "L1 is tiny and fastest. L3 is larger and shared by all cores.",
+      "narration": "A cache is a small, extremely fast memory built from SRAM, static RAM, and placed right on the processor die next to the cores. It stores copies of the data and instructions the CPU is likely to need soon. Most processors split it into levels. Level one, L1, sits inside each core and is tiny, often just tens of kilobytes, but it answers in a handful of clock cycles. Level two, L2, is larger, a few megabytes per core. Level three, L3, is the biggest and is usually shared by all the cores on the chip.",
+      "image_queries": ["CPU core die shot", "Intel CPU die", "SRAM chip"]
+    },
+    {
+      "heading": "How a cache hit works",
+      "caption": "A hit matches a tag and returns data in a few clock cycles.",
+      "narration": "So how does a cache hit actually work? When the core asks for an address, the cache checks a small directory of tags. Each tag records which block of memory is stored in a given slot, plus a valid bit that says the data is real. If the tag matches, it is a hit, and the data comes back almost immediately. If not, it is a miss, and the cache fetches from the next level down. And it does not grab one byte at a time. It moves whole cache lines, usually sixty-four bytes, because programs tend to use nearby bytes together.",
+      "image_queries": ["CPU cache die", "Intel CPU die", "Pentium III"]
+    },
+    {
+      "heading": "Miss, then try the next level",
+      "caption": "Miss L1, try L2. Miss L2, try L3. Then main memory.",
+      "narration": "That is why the levels matter. If L1 misses, the request goes to L2. If L2 misses, it goes to L3. Only after all of those miss does the processor reach out to main memory. Think of it like a desk. L1 is the paper in your hands. L2 is the drawer beside you. L3 is the filing cabinet across the room, shared by everyone. Main memory is the archive down the hall. The closer the copy, the faster the answer.",
+      "image_queries": ["Intel Sandy Bridge die shot", "AMD EPYC processor", "multi core processor"]
+    },
+    {
+      "heading": "Cache lines and locality",
+      "caption": "Arrays stream through cache lines. Linked lists jump around and miss.",
+      "narration": "Caches also bet on two patterns. Temporal locality means if you used a piece of data once, you will probably use it again soon, so the cache keeps it. Spatial locality means if you touched one address, you will probably touch the ones next to it, so the cache fetches a whole line. This is why walking through an array in a tight loop is fast. Each line holds several elements, and the remaining accesses are hits. Linked lists jump around memory, miss far more often, and can run many times slower.",
+      "image_queries": ["DDR4 SDRAM module", "computer memory module", "RAM module"]
+    },
+    {
+      "heading": "The price of a miss",
+      "caption": "Prefetchers and out-of-order execution hide some misses.",
+      "narration": "When a miss finally goes to DRAM, the cost is not only raw latency. A memory controller has to open a row, read the columns, and close it again, and that row can only serve one access at a time. Modern CPUs hide some of this with prefetchers, small engines that guess which lines you will need and fetch them early. They also use out-of-order execution, which lets the core keep working on other instructions while it waits. Without those tricks, a cache miss would stall everything.",
+      "image_queries": ["DDR5 memory module", "DIMM RAM stick", "RAM module"]
+    },
+    {
+      "heading": "Why the cache matters to you",
+      "caption": "Stacked L3 cache, like AMD X3D, helps memory-hungry games.",
+      "narration": "Once you see the cache, a lot of hardware makes more sense. Gaming chips with stacked cache, like AMD's X3D parts, put extra L3 right on top of the compute die, which helps games that hammer memory. Server chips add more memory channels and bigger caches because many cores share the same memory. And in software, cache-friendly code with contiguous data and small working sets is often faster than code that looks cheaper on paper. The cache is a bet about the future, and good code makes that bet pay off.",
+      "image_queries": ["AMD Ryzen 7 7800X3D", "CPU socket motherboard", "AMD Ryzen processor"]
+    }
+  ]
+}
