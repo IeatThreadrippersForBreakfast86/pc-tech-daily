@@ -1,0 +1,70 @@
+{
+  "slug": "systemd-explained",
+  "title": "systemd Explained: PID 1, Units, systemctl and journalctl",
+  "thumbnail_text": "SYSTEMD\nEXPLAINED",
+  "thumbnail_query": "Ubuntu startup",
+  "summary": "How systemd starts and manages Linux: PID 1, units, targets, services, timers, systemctl and journalctl, why it replaced SysV init, and where it gets criticized.",
+  "tags": [
+    "systemd",
+    "linux init",
+    "systemctl",
+    "journalctl",
+    "linux boot",
+    "linux services",
+    "linux for beginners",
+    "linux",
+    "pc hardware",
+    "sysvinit"
+  ],
+  "hashtags": ["#Linux", "#Systemd", "#SysAdmin"],
+  "sources": [
+    {"label": "Wikipedia: systemd", "url": "https://en.wikipedia.org/wiki/Systemd"},
+    {"label": "systemd manual: systemd.unit", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"},
+    {"label": "systemd manual: systemctl", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"},
+    {"label": "systemd project page", "url": "https://www.freedesktop.org/wiki/Software/systemd/"}
+  ],
+  "sections": [
+    {
+      "heading": "PID 1: the first process",
+      "caption": "After the kernel, systemd is the first program to run.",
+      "narration": "When the Linux kernel finishes booting, it does one last thing before handing over control: it starts a single user space program and gives it process ID one. That program is the init system. On most Linux machines today, that program is systemd. Everything else on the system is eventually started by it, directly or indirectly. If it stops, the system stops with it. So the init process has to be small, reliable, and very good at starting other things in the right order.",
+      "image_queries": ["Ubuntu startup", "boot menu", "tty Linux"]
+    },
+    {
+      "heading": "Before systemd: SysV init",
+      "caption": "SysV ran numbered shell scripts one after another at boot.",
+      "narration": "For decades, Linux used SysV init, a system borrowed from Unix. It ran a series of shell scripts one after another, numbered by priority, at boot. That worked, but it was slow and purely sequential, and it had no real idea of dependencies. Services were just scripts, and tracking what was running meant checking process ID files. SysV was simple and predictable, but on modern machines with many services, parallel booting and hotplug devices, it started to show its age.",
+      "image_queries": ["Linux boot", "terminal screenshot", "Linux console"]
+    },
+    {
+      "heading": "Units: everything is a unit",
+      "caption": "Services, targets, mounts, timers and sockets are all units.",
+      "narration": "systemd replaces scripts with units, which are plain configuration files. A service unit, ending in .service, describes a daemon such as SSH or a web server: what to run, how to restart it on failure, and what it depends on. A target unit groups other units, like the old runlevels. A mount unit handles a file system. A timer unit is like a cron job. A socket unit lets systemd listen on a port and start the service only when the first connection arrives.",
+      "image_queries": ["terminal screenshot", "terminal emulator", "htop"]
+    },
+    {
+      "heading": "systemctl in practice",
+      "caption": "start, enable, status, --failed: the four commands you need.",
+      "narration": "You control units with systemctl. To start a service now, run systemctl start sshd. To make it start at boot, enable it. To check its state, run systemctl status, and to see everything that failed, run systemctl --failed. A restart or reload applies changes, and list-units shows what is loaded. Unlike SysV, systemd tracks services through Linux control groups, so it knows every process and child process. When you stop a service, the whole tree goes with it.",
+      "image_queries": ["htop", "terminal emulator", "Linux console"]
+    },
+    {
+      "heading": "Targets: boot targets",
+      "caption": "graphical.target is a desktop. multi-user.target is text login.",
+      "narration": "Targets are how systemd describes boot states. graphical.target means boot to a desktop with a display manager. multi-user.target means a text login on multiple terminals, the classic server mode. You switch between them with systemctl isolate, or set the default with systemctl set-default. At boot, systemd works out the dependency graph, starts independent units in parallel, and waits only where one unit really needs another. That parallel start is a big part of why modern Linux boots fast.",
+      "image_queries": ["boot menu", "systemd-boot", "Linux console"]
+    },
+    {
+      "heading": "Logs with journalctl",
+      "caption": "journalctl -u sshd, -b for this boot, -f to follow live.",
+      "narration": "systemd also captures logs. Programs write to standard output, and the journal records it with timestamps, unit names and priorities. You read it with journalctl. journalctl -u sshd shows one service. -b shows the current boot, -f follows new messages live, and -p err filters for errors. By default the journal is binary and indexed, so filtering is fast. On many distros it is stored on disk in slash var slash log slash journal; on others it lives in memory until you configure persistent storage.",
+      "image_queries": ["Linux console", "terminal emulator", "htop"]
+    },
+    {
+      "heading": "Why it wins, and the criticism",
+      "caption": "More than init: devices, sessions, timers and containers.",
+      "narration": "systemd is not without critics. It does much more than initialize a system: device management, login sessions, timers, containers and networking all live in its ecosystem. Some people prefer a smaller set of simple tools, which is why alternatives like OpenRC, runit and SysV still exist, and why some distros made different choices. But on mainstream distros it is the default, and knowing systemctl and journalctl is one of the most useful Linux skills you can have, especially when a machine will not boot.",
+      "image_queries": ["htop", "sudo", "terminal emulator"]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "how-uefi-boots-a-pc",
+  "title": "How UEFI Boots a PC: Firmware, POST, ESP, GRUB and Secure Boot",
+  "thumbnail_text": "UEFI BOOT\nEXPLAINED",
+  "thumbnail_query": "UEFI BIOS",
+  "summary": "What happens between pressing the power button and the Linux kernel starting: firmware, POST, UEFI versus legacy BIOS, the EFI System Partition, boot entries, GRUB and Secure Boot.",
+  "tags": [
+    "uefi",
+    "bios",
+    "boot process",
+    "secure boot",
+    "grub",
+    "efi system partition",
+    "pc hardware",
+    "linux boot",
+    "motherboard",
+    "computer basics"
+  ],
+  "hashtags": ["#UEFI", "#PCBuilding", "#Linux"],
+  "sources": [
+    {"label": "Wikipedia: UEFI", "url": "https://en.wikipedia.org/wiki/UEFI"},
+    {"label": "Wikipedia: GNU GRUB", "url": "https://en.wikipedia.org/wiki/GNU_GRUB"},
+    {"label": "Wikipedia: Booting", "url": "https://en.wikipedia.org/wiki/Booting"},
+    {"label": "Wikipedia: Power-on self-test", "url": "https://en.wikipedia.org/wiki/Power-on_self-test"},
+    {"label": "Wikipedia: EFI system partition", "url": "https://en.wikipedia.org/wiki/EFI_system_partition"},
+    {"label": "Wikipedia: Secure boot", "url": "https://en.wikipedia.org/wiki/Secure_boot"}
+  ],
+  "sections": [
+    {
+      "heading": "From the power button",
+      "caption": "The CPU starts by running firmware from a flash chip.",
+      "narration": "You press the power button. The power supply stabilizes its rails and tells the motherboard the power is good. The CPU resets and begins running code from a fixed address in flash memory, not from your SSD. That flash chip is the firmware, and on a modern PC it is a UEFI firmware. Before any operating system exists, this firmware is in charge. Its job is to wake up the hardware, find a bootable program, and hand over control in a clean, predictable state.",
+      "image_queries": ["laptop BIOS", "UEFI BIOS", "MSI BIOS"]
+    },
+    {
+      "heading": "POST and hardware setup",
+      "caption": "POST checks the CPU and RAM, then the firmware builds boot options.",
+      "narration": "The first firmware job is the Power-On Self-Test, or POST. It checks that the CPU works, initializes memory training for the RAM, enumerates USB and PCI Express devices, and sets up power management. On laptops and desktops you see a logo or a quick text screen; error beeps or codes mean POST failed. Then the firmware applies platform settings such as fan curves, virtualization flags and Secure Boot keys, and builds a list of boot options. Pressing the setup key, usually Del or F2, interrupts this to open the firmware menus.",
+      "image_queries": ["MSI BIOS", "ASUS BIOS", "laptop BIOS"]
+    },
+    {
+      "heading": "UEFI versus legacy BIOS",
+      "caption": "Legacy BIOS reads one sector. UEFI loads files from a partition.",
+      "narration": "Old PCs and new ones in compatibility mode use legacy BIOS boot. A BIOS reads the first sector of a disk, the master boot record, and runs four hundred and forty-six bytes of code that chain-loads a boot loader. It is limited to two terabyte disks and one operating system per disk. UEFI instead loads executable files from a FAT32 partition. It is 64-bit, understands GUID partition tables and disks far larger than two terabytes, and can load drivers, network stacks and a graphical interface before the OS starts.",
+      "image_queries": ["UEFI", "UEFI BIOS", "ASUS BIOS"]
+    },
+    {
+      "heading": "The EFI System Partition",
+      "caption": "A small FAT32 partition holds the boot loaders UEFI can read.",
+      "narration": "The key to UEFI boot is the EFI System Partition, or ESP. It is a small FAT32 partition, usually a few hundred megabytes, with a special type identifier. Boot loaders and their configuration live there as ordinary files, for example under EFI Ubuntu or EFI Microsoft. Firmware can read FAT32 by itself, so it can open that partition, find a boot program, and run it. That is why the ESP must stay intact: remove it, and the machine has no way to start the operating system.",
+      "image_queries": ["boot menu", "GRUB boot", "UEFI"]
+    },
+    {
+      "heading": "Boot entries and boot order",
+      "caption": "Each boot entry names a disk, a partition and a file path.",
+      "narration": "Boot entries live in firmware non-volatile memory variables. Each entry has a name, a disk, a partition and a path to an executable file. The firmware walks them in priority order until one succeeds, then falls back to a default path on the ESP. The firmware menu lets you edit that order or pick a device for one boot. From Linux, the efibootmgr command shows and edits the same entries. If Windows or Linux is not appearing in the menu, this list is usually where the problem is.",
+      "image_queries": ["UEFI BIOS", "boot menu", "laptop BIOS"]
+    },
+    {
+      "heading": "GRUB and the kernel handoff",
+      "caption": "GRUB loads the kernel and initial RAM disk, then jumps in.",
+      "narration": "Many Linux systems use GRUB as their boot loader. The firmware runs the GRUB executable from the ESP. GRUB reads its configuration, shows the boot menu, loads the Linux kernel and an initial RAM disk into memory, passes command line options, and then jumps into the kernel. The kernel initializes the CPU and memory, mounts the real root file system, and starts the first process, PID one. From there, the firmware is out of the picture until the next reboot.",
+      "image_queries": ["GRUB boot", "GRUB", "boot menu"]
+    },
+    {
+      "heading": "Secure Boot and the handoff",
+      "caption": "Secure Boot refuses boot loaders that are not signed with a trusted key.",
+      "narration": "Secure Boot adds a signature check to that chain. Firmware holds a database of trusted keys and refuses to run boot loaders that are not signed by one of them. Windows and most mainstream Linux distributions are signed, using the Microsoft third-party key, while custom kernels and some hobby systems need their own keys or Secure Boot turned off. Once the kernel runs, it takes over device initialization and boot continues in user space. That is the whole journey, from a flash chip to your desktop, in just a few seconds.",
+      "image_queries": ["UEFI", "GRUB boot", "UEFI BIOS"]
+    }
+  ]
+}
