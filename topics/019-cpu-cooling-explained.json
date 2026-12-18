@@ -1,0 +1,72 @@
+{
+  "slug": "cpu-cooling-explained",
+  "title": "CPU Cooling Explained: Heatsinks, Heatpipes, Fans and Liquid",
+  "thumbnail_text": "CPU COOLING\nEXPLAINED",
+  "thumbnail_query": "CPU cooler",
+  "summary": "How CPU cooling works: heat, thermal resistance, heatsinks, heatpipes, air versus liquid coolers, thermal paste, fan curves, TDP and thermal throttling.",
+  "tags": [
+    "cpu cooling",
+    "cpu cooler",
+    "heatsink",
+    "heatpipe",
+    "liquid cooling",
+    "thermal paste",
+    "fan curve",
+    "tdp",
+    "thermal throttling",
+    "pc hardware"
+  ],
+  "hashtags": ["#PCHardware", "#PCBuilding", "#PCMods"],
+  "sources": [
+    {"label": "Wikipedia: Computer cooling", "url": "https://en.wikipedia.org/wiki/Computer_cooling"},
+    {"label": "Wikipedia: Heat pipe", "url": "https://en.wikipedia.org/wiki/Heat_pipe"},
+    {"label": "Wikipedia: Thermal paste", "url": "https://en.wikipedia.org/wiki/Thermal_paste"},
+    {"label": "Wikipedia: Thermal design power", "url": "https://en.wikipedia.org/wiki/Thermal_design_power"},
+    {"label": "Wikipedia: Thermal throttling", "url": "https://en.wikipedia.org/wiki/Thermal_throttling"},
+    {"label": "Wikipedia: Heat sink", "url": "https://en.wikipedia.org/wiki/Heat_sink"}
+  ],
+  "sections": [
+    {
+      "heading": "Why CPUs get hot",
+      "caption": "Every watt a CPU uses becomes heat that must leave the chip.",
+      "narration": "Every transistor in a CPU that switches leaks a little energy as heat, and at today's clock speeds a desktop chip can put out more than a hundred watts under load. That heat has to leave the chip, or the temperature climbs until the processor slows itself down or shuts off. Cooling is a chain: heat moves from the tiny silicon die, through the metal lid and thermal paste, into a heatsink, and finally into the air. Each step adds resistance, and the weakest link sets the limit.",
+      "image_queries": ["CPU cooler", "heatsink", "CPU fan"]
+    },
+    {
+      "heading": "Heatsinks and thermal resistance",
+      "caption": "More fin area and better airflow mean lower thermal resistance.",
+      "narration": "A heatsink is a block of metal with fins, usually aluminum or copper, that moves heat into the air passing over it. Heat flows from hot to cold, and the rate depends on the temperature difference and thermal resistance. More surface area and better airflow lower that resistance. That is why a big tower cooler with many thin fins beats a tiny stock block. Copper conducts heat better than aluminum, so high-end coolers use copper bases and heatpipes, with aluminum fins to save weight and cost.",
+      "image_queries": ["heatsink", "tower CPU cooler", "CPU cooler"]
+    },
+    {
+      "heading": "Heatpipes",
+      "caption": "A heatpipe moves heat by evaporating and condensing a sealed liquid.",
+      "narration": "A heatpipe is a sealed copper tube with a small amount of liquid inside and the air removed. When one end is heated, the liquid evaporates, the vapor rushes to the cooler end, condenses and releases its heat, and a wick returns the liquid by capillary action. Because evaporation and condensation move heat very efficiently, one heatpipe can carry many times what solid copper could. In a tower cooler, several pipes carry heat from the base up through the fin stack, spreading it evenly so all the fins do their job.",
+      "image_queries": ["heatsink", "heatpipe CPU cooler", "tower CPU cooler"]
+    },
+    {
+      "heading": "Air coolers",
+      "caption": "No pump, no liquid, nothing to leak: tower coolers are simple and tough.",
+      "narration": "An air cooler is the simplest design: a heatsink plus one or two fans pushing air through the fins. It has no pump, no liquid and nothing to leak, and it can last for many years. Tower coolers stand tall so their fins sit in the case airflow path, and they need enough clearance for tall RAM and a wide enough case. Low-profile coolers are made for small cases. A stock cooler that comes with a budget chip is fine for light loads, but a larger tower gives lower temperatures and less noise.",
+      "image_queries": ["tower CPU cooler", "CPU fan", "CPU cooler"]
+    },
+    {
+      "heading": "Liquid coolers",
+      "caption": "An AIO moves heat to a radiator, but adds a pump and more parts.",
+      "narration": "All-in-one liquid coolers, often called AIO, replace the big metal tower with a pump block on the CPU and a radiator mounted on the case. Liquid carries heat from the block to the radiator, where fans blow it away. Water has a high heat capacity, so the loop absorbs spikes in heat well, and the radiator can be placed where a tall air cooler will not fit. The trade-offs are extra failure points, a pump that can wear out, and a little pump noise, though good units are close to air coolers in practice.",
+      "image_queries": ["liquid CPU cooler", "CPU cooler", "tower CPU cooler"]
+    },
+    {
+      "heading": "Thermal paste and mounting",
+      "caption": "Paste fills microscopic air gaps. A thin, even layer is enough.",
+      "narration": "Between the CPU and the cooler base there are microscopic air gaps, and air is a terrible conductor. Thermal paste fills them. You only need a thin layer, spread by the mounting pressure: a small pea-sized dot or a thin line lets it spread out without trapping air. Too much paste is messy but rarely harmful; too little or a loose cooler is worse. Even mounting pressure matters, so tighten screws in the order the manual says, and reapply paste if you remove the cooler.",
+      "image_queries": ["thermal paste CPU", "thermal paste", "CPU fan"]
+    },
+    {
+      "heading": "TDP, fan curves and throttling",
+      "caption": "Boost clocks exceed TDP, so fan curves decide how long the speed lasts.",
+      "narration": "Finally, how the system decides how hard to cool. TDP is a rating for the heat a cooler should handle, but modern CPUs boost far above it for short periods, so look at real power draw too. The motherboard reads the CPU temperature and sets fan speed along a fan curve. At a temperature limit, the CPU throttles its clock to stay safe, which costs performance. A balanced curve keeps the PC quiet at idle and ramps up under load, so a modest cooler can stay ahead of throttling.",
+      "image_queries": ["Noctua CPU cooler", "PC cooling fan", "CPU fan"]
+    }
+  ]
+}

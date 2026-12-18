@@ -1,0 +1,70 @@
+{
+  "slug": "how-transistors-work",
+  "title": "How a Transistor Works: The Switch Behind Every Chip",
+  "thumbnail_text": "TRANSISTORS\nEXPLAINED",
+  "thumbnail_query": "MOSFET transistor",
+  "summary": "A beginner-friendly look at the transistor: how a MOSFET switches current, what gate, source and drain do, how CMOS works, and why billions of these tiny switches run every computer.",
+  "tags": [
+    "transistor",
+    "mosfet",
+    "cmos",
+    "how transistors work",
+    "semiconductor",
+    "cpu explained",
+    "pc hardware",
+    "linux",
+    "electronics",
+    "moore's law"
+  ],
+  "hashtags": ["#Electronics", "#PCHardware", "#Transistor"],
+  "sources": [
+    {"label": "Wikipedia: Transistor", "url": "https://en.wikipedia.org/wiki/Transistor"},
+    {"label": "Wikipedia: MOSFET", "url": "https://en.wikipedia.org/wiki/MOSFET"},
+    {"label": "Wikipedia: CMOS", "url": "https://en.wikipedia.org/wiki/CMOS"},
+    {"label": "Wikipedia: Moore's law", "url": "https://en.wikipedia.org/wiki/Moore%27s_law"}
+  ],
+  "sections": [
+    {
+      "heading": "From tubes to transistors",
+      "caption": "Bell Labs built the first transistor in 1947. It replaced hot glass tubes.",
+      "narration": "Every computer you have ever used is built from switches. Tiny ones. Billions of them. Before the transistor, electronics ran on vacuum tubes: glass bulbs about the size of a light bulb that got hot, used lots of power, and broke. In 1947, engineers at Bell Labs built the first working transistor. It was a small piece of germanium that could amplify a signal and switch a current on and off. The transistor did the same job as a tube, but it was tiny, cool, and reliable.",
+      "image_queries": ["transistor", "transistor radio", "Intel 4004"]
+    },
+    {
+      "heading": "A switch made of silicon",
+      "caption": "A MOSFET is a voltage-controlled switch with no moving parts.",
+      "narration": "A transistor is a switch with no moving parts. It is made from pieces of silicon that have been treated, or doped, with other elements so that they conduct electricity in controlled ways. The most important kind in computers is the MOSFET: the metal-oxide-semiconductor field-effect transistor. Its job is simple to describe. A voltage on one terminal decides whether current can flow between the other two. No voltage, no flow. That is a zero. Voltage, flow. That is a one.",
+      "image_queries": ["MOSFET transistor", "MOS transistor", "2N3055"]
+    },
+    {
+      "heading": "Gate, source and drain",
+      "caption": "The gate acts like a valve: its voltage opens or closes the channel.",
+      "narration": "Inside a MOSFET are three main terminals. The source is where charge carriers enter. The drain is where they leave. And the gate sits above the channel between them, separated by a thin layer of insulating oxide. When you apply a positive voltage to the gate, it pulls charges toward the surface and opens a conducting channel. When you remove that voltage, the channel closes and the switch turns off. The gate barely draws any current, which is why one transistor can easily drive thousands of others.",
+      "image_queries": ["MOSFET transistor", "IRF240 die", "power transistor"]
+    },
+    {
+      "heading": "N-type and P-type",
+      "caption": "CMOS pairs an N-channel and a P-channel switch to save power.",
+      "narration": "There are two flavors of doped silicon. N-type silicon has extra electrons, which carry negative charge. P-type silicon has missing electrons, called holes, which act like positive charges. Put a P-type gate region between two N-type regions and you get an N-channel MOSFET. Flip it around and you get a P-channel device. This CMOS pair, complementary metal-oxide-semiconductor, is the reason a modern chip can switch billions of times per second while wasting very little power. When one transistor is off, the other is on, so current barely flows.",
+      "image_queries": ["transistor", "power transistor", "SMD transistor"]
+    },
+    {
+      "heading": "The CMOS inverter",
+      "caption": "An inverter turns a high input into a low output, and the reverse.",
+      "narration": "The simplest CMOS circuit is an inverter. It has one P-channel transistor on top and one N-channel transistor on the bottom, with their gates tied together as the input and their drains tied together as the output. Feed in a one, a high voltage. The bottom transistor turns on and pulls the output to ground, a zero. Feed in a zero. The top transistor turns on and pulls the output up to the supply voltage, a one. The output is always the opposite of the input, and almost no current flows after the switch.",
+      "image_queries": ["MOSFET transistor", "IRF240 die", "integrated circuit"]
+    },
+    {
+      "heading": "Billions of switches",
+      "caption": "Modern chips pack tens of billions of nanoscale switches.",
+      "narration": "Now scale that up. A single inverter is two transistors. A basic logic gate is a few more. Add, multiply, compare, remember. A modern processor contains tens of billions of transistors, and each one is measured in nanometers, far smaller than a virus. They are built layer by layer on one piece of silicon in a factory, using light to print patterns and chemicals to add or remove material. No single person can picture all of it, but each transistor is still just a switch, turning on and off.",
+      "image_queries": ["die shot", "Intel 4004", "wafer processing"]
+    },
+    {
+      "heading": "Moore's law in one line",
+      "caption": "Moore's law: transistor count doubled about every two years.",
+      "narration": "In 1965, Gordon Moore noticed that the number of components that fit on a chip kept doubling at a regular pace. That idea became Moore's law: roughly, the number of transistors on a chip doubles about every two years. It held for decades and pushed computers from room-sized machines into your pocket. It is slowing down now, as features approach the size of atoms and costs rise. So chipmakers chase other wins: new materials, better packaging, and stacking chips. But everything still stands on that simple switch, the transistor.",
+      "image_queries": ["Intel Core i7", "AMD Ryzen 9 3900X", "CPU die"]
+    }
+  ]
+}
