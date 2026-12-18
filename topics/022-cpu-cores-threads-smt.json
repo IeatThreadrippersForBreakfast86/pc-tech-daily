@@ -1,0 +1,70 @@
+{
+  "slug": "cpu-cores-threads-smt",
+  "title": "CPU Cores vs Threads: SMT Explained Simply",
+  "thumbnail_text": "CORES vs\nTHREADS",
+  "thumbnail_query": "AMD Ryzen 9 3900X",
+  "summary": "What a CPU core really is, what a thread is, how simultaneous multithreading lets one core run two threads, and why more cores do not always mean a faster computer.",
+  "tags": [
+    "cpu cores",
+    "cpu threads",
+    "smt",
+    "hyper threading",
+    "cores vs threads",
+    "cpu explained",
+    "pc hardware",
+    "linux",
+    "p cores e cores",
+    "computer architecture"
+  ],
+  "hashtags": ["#CPU", "#PCHardware", "#Linux"],
+  "sources": [
+    {"label": "Wikipedia: CPU core", "url": "https://en.wikipedia.org/wiki/Processor_core"},
+    {"label": "Wikipedia: Multithreading (computer architecture)", "url": "https://en.wikipedia.org/wiki/Multithreading_(computer_architecture)"},
+    {"label": "Wikipedia: Simultaneous multithreading", "url": "https://en.wikipedia.org/wiki/Simultaneous_multithreading"},
+    {"label": "Wikipedia: Scheduling (computing)", "url": "https://en.wikipedia.org/wiki/Scheduling_(computing)"}
+  ],
+  "sections": [
+    {
+      "heading": "What is a CPU core?",
+      "caption": "A core is a full processor: fetch, decode, execute.",
+      "narration": "A CPU core is a complete processor inside a processor. It contains the parts that fetch instructions, decode them, do arithmetic, and talk to memory and the outside world. When you play a game or compile code, the work happens in cores. A chip with eight cores has eight of these units built on the same piece of silicon, each able to run its own program at the same time. More cores mean more work can happen in parallel, but only if your software can be split into parallel pieces.",
+      "image_queries": ["AMD Ryzen 9 3900X", "CPU die", "AMD Ryzen processor"]
+    },
+    {
+      "heading": "Inside one core",
+      "caption": "One core can run several instructions at once, but still waits a lot.",
+      "narration": "Each core is a pipeline. Instructions flow through stages, and several can be in flight at once. A single core can even finish more than one instruction per clock cycle, because it has several execution units for math, memory access, and other tasks. But even the busiest core spends a lot of time waiting. It waits on memory, it waits on branches, and it waits while other instructions finish. Those idle gaps are wasted capacity, and they are exactly what multithreading tries to fill.",
+      "image_queries": ["CPU die", "die shot", "Intel Core i7"]
+    },
+    {
+      "heading": "What is a thread?",
+      "caption": "A thread is one line of instructions the OS schedules.",
+      "narration": "A thread is a sequence of instructions that the operating system schedules as one unit. A simple program can have one thread. A busy program might have dozens, each doing a different job, like one handling the screen and another loading data. The operating system keeps a list of ready threads and gives each one a slice of CPU time. On Linux you can see threads in the process list, and a single process can own many of them. Threads are the unit of work the system hands to the CPU.",
+      "image_queries": ["Intel Core i7", "CPU socket", "AMD Ryzen processor"]
+    },
+    {
+      "heading": "Simultaneous multithreading",
+      "caption": "SMT lets two threads share one core's execution units.",
+      "narration": "Here is a clever trick. Intel calls it Hyper-Threading and AMD calls it SMT, for simultaneous multithreading. The idea is to let two threads share one physical core. The core keeps two sets of registers and tracks two instruction streams, but the heavy machinery, the arithmetic units and caches, is shared. When one thread stalls waiting on memory, the core can switch to work from the other thread. So a four-core chip with SMT shows up as eight logical processors, and gains some extra throughput without doubling the hardware.",
+      "image_queries": ["AMD Ryzen 9 3900X", "AMD EPYC processor", "Intel Core i7"]
+    },
+    {
+      "heading": "What the OS sees",
+      "caption": "Linux shows each logical CPU separately, for example in htop.",
+      "narration": "To your operating system, each logical processor looks like a separate CPU. Linux lists them in files under the proc directory and in tools like htop, where you see one bar per logical CPU. The scheduler does not always know which two logical CPUs share a physical core, though it often does through topology information. That is why two threads fighting for the same core can slow each other down. Admins sometimes pin workloads apart to avoid this, and on hybrid chips the scheduler also picks between fast and efficient cores.",
+      "image_queries": ["htop", "Ubuntu desktop", "GNOME desktop"]
+    },
+    {
+      "heading": "More cores are not always faster",
+      "caption": "Fast few cores can beat many slow cores in lightly threaded work.",
+      "narration": "It is tempting to assume that twice the cores means twice the speed. Real workloads rarely cooperate. Games often lean on a few main threads, so a fast six-core chip can beat a slower sixteen-core chip in games. A video export, on the other hand, can keep many cores busy and loves a high core count. Memory bandwidth and cache matter too. If all cores wait on the same slow memory, adding more cores just means more waiting. The right question is not how many cores, but how well your work splits.",
+      "image_queries": ["AMD EPYC processor", "CPU socket", "AMD Ryzen 9 3900X"]
+    },
+    {
+      "heading": "P-cores, E-cores and beyond",
+      "caption": "Hybrid CPUs mix fast performance cores with efficient ones.",
+      "narration": "Recent CPUs add another twist: not all cores are the same. Intel's hybrid chips mix performance cores, which are wide and fast, with efficiency cores, which are smaller, slower, and better at background work. Apple does something similar with its chips, and some mobile designs like ARM's big.LITTLE started the idea. The operating system scheduler decides which thread goes where. So a modern CPU is less a team of identical workers and more a workshop with specialists, and the scheduler is the manager.",
+      "image_queries": ["Intel Core i7", "AMD Ryzen processor", "die shot"]
+    }
+  ]
+}

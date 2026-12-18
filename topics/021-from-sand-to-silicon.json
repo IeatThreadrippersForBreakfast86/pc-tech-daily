@@ -1,0 +1,70 @@
+{
+  "slug": "from-sand-to-silicon",
+  "title": "From Sand to Silicon: How a CPU Is Made",
+  "thumbnail_text": "SAND TO\nSILICON",
+  "thumbnail_query": "wafer processing",
+  "summary": "How ordinary quartz sand becomes a single silicon crystal, then a mirror-polished wafer, then a processor with billions of transistors: the full journey from quarry to cleanroom.",
+  "tags": [
+    "from sand to silicon",
+    "how chips are made",
+    "silicon wafer",
+    "semiconductor manufacturing",
+    "czochralski process",
+    "cpu explained",
+    "pc hardware",
+    "linux",
+    "silicon",
+    "cleanroom"
+  ],
+  "hashtags": ["#Semiconductor", "#PCHardware", "#HowItsMade"],
+  "sources": [
+    {"label": "Wikipedia: Silicon", "url": "https://en.wikipedia.org/wiki/Silicon"},
+    {"label": "Wikipedia: Czochralski method", "url": "https://en.wikipedia.org/wiki/Czochralski_method"},
+    {"label": "Wikipedia: Wafer (electronics)", "url": "https://en.wikipedia.org/wiki/Wafer_(electronics)"},
+    {"label": "Wikipedia: Polycrystalline silicon", "url": "https://en.wikipedia.org/wiki/Polycrystalline_silicon"}
+  ],
+  "sections": [
+    {
+      "heading": "Sand is mostly quartz",
+      "caption": "Sand is mostly silicon dioxide, also known as quartz.",
+      "narration": "Start at a beach, or a quarry. Ordinary sand is mostly silicon dioxide, the same material as quartz. Silicon is the second most abundant element in Earth's crust, right after oxygen. It is also a semiconductor: by itself it conducts electricity poorly, but add a few impurities in the right places and its behavior becomes controllable. That is the whole reason the computer industry is built on sand, one of the cheapest and most common materials on the planet.",
+      "image_queries": ["quartz sand", "quartz", "sand grains"]
+    },
+    {
+      "heading": "From sand to raw silicon",
+      "caption": "Furnaces strip oxygen from sand and leave roughly 99% pure silicon.",
+      "narration": "To get usable silicon, sand is heated in an electric arc furnace with carbon, usually in the form of coal, coke, or wood chips, at around eighteen hundred degrees Celsius. The carbon pulls oxygen away, leaving metallurgical-grade silicon that is about ninety-nine percent pure. That is good enough for aluminum alloys and steelmaking, but nowhere near what a chip needs. Electronics demand silicon that is pure to within one part in a billion or more. One stray atom can change how a transistor behaves.",
+      "image_queries": ["silicon metal", "quartz sand", "quartz"]
+    },
+    {
+      "heading": "Purifying to polysilicon",
+      "caption": "Repeated distillation and hot rods give ultra-pure polysilicon.",
+      "narration": "The next step is purification. The metallurgical silicon is converted into a gas, usually trichlorosilane, and then distilled again and again. Distillation separates materials by boiling point, so silicon compounds come out separated from the metals and other impurities. The clean gas is then passed over hot silicon rods, where it breaks down and deposits ultra-pure silicon. The result is polysilicon, a mass of many small crystals, often shaped like slim rods. It is the raw ingredient for every chip wafer and most solar panels.",
+      "image_queries": ["silicon ingot", "silicon wafer", "solar wafer"]
+    },
+    {
+      "heading": "Growing one big crystal",
+      "caption": "In the Czochralski process a seed crystal is pulled from molten silicon.",
+      "narration": "A chip needs a single crystal, not many small ones, because electrons travel cleanly through an unbroken lattice. The standard way to grow one is the Czochralski process. Ultra-pure silicon is melted in a quartz crucible at about fourteen hundred degrees Celsius. A small seed crystal is dipped into the melt and slowly rotated and pulled upward. Atom by atom, silicon freezes onto the seed, copying its structure. The result is a cylindrical ingot, called a boule, that can weigh hundreds of kilograms and measure three hundred millimeters across.",
+      "image_queries": ["silicon ingot", "wafer processing", "solar wafer"]
+    },
+    {
+      "heading": "Slicing the ingot into wafers",
+      "caption": "Diamond wire saws slice the ingot into thin wafers.",
+      "narration": "The ingot is then cut into thin discs. First its ends are trimmed and its surface ground smooth. Then diamond-coated wire saws slice it into wafers, each less than a millimeter thick. It is delicate work. A saw cut wastes material, and the wafer must come out flat enough that every layer added later lands exactly where it should. At this point the wafer is dull and gray, with fine saw marks across its surface. It is not ready for circuits yet.",
+      "image_queries": ["solar wafer", "silicon wafer", "wafer processing"]
+    },
+    {
+      "heading": "Polishing to a mirror finish",
+      "caption": "Wafers are polished flat, cleaned and moved into a cleanroom.",
+      "narration": "Next the wafer is lapped and polished until it is flat to within nanometers and shiny as a mirror. This is chemical mechanical polishing: a slurry of chemicals and tiny particles that smooths the surface without scratching it. Then the wafer is cleaned and moved into a cleanroom, where the air is filtered to remove dust. Even a single microscopic speck can ruin an entire chip. Workers wear full-body suits, not just for their safety, but to protect the wafer from their own skin and hair.",
+      "image_queries": ["cleanroom", "wafer processing", "solar wafer"]
+    },
+    {
+      "heading": "Building chips layer by layer",
+      "caption": "Patterned layers build transistors, wiring and finally chips.",
+      "narration": "Now the wafer is ready for the fab. Chips are built like a very thin, very precise layer cake. Light prints patterns into a chemical coating, then etching cuts trenches, and gases or metals fill them. This repeats dozens of times, layer upon layer, building transistors at the bottom and metal wiring above. One wafer holds hundreds of chips, which are tested, cut apart, and packaged. From a pile of sand to a processor in your computer, the whole journey is a triumph of patience and control.",
+      "image_queries": ["die shot", "wafer processing", "Intel 4004"]
+    }
+  ]
+}
