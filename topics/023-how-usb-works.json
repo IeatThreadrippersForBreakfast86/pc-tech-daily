@@ -1,0 +1,70 @@
+{
+  "slug": "how-usb-works",
+  "title": "How USB Works: Plug and Play Since 1996",
+  "thumbnail_text": "HOW USB\nWORKS",
+  "thumbnail_query": "USB Type-C plug",
+  "summary": "USB replaced a tangle of ports with one plug-and-play standard. Here is how hosts, devices, endpoints, hubs and USB Power Delivery work together.",
+  "tags": [
+    "usb",
+    "usb-c",
+    "usb power delivery",
+    "usb4",
+    "how usb works",
+    "plug and play",
+    "pc hardware",
+    "linux",
+    "usb hub",
+    "usb flash drive"
+  ],
+  "hashtags": ["#USB", "#PCHardware", "#TechExplained"],
+  "sources": [
+    {"label": "Wikipedia: USB", "url": "https://en.wikipedia.org/wiki/USB"},
+    {"label": "Wikipedia: USB hub", "url": "https://en.wikipedia.org/wiki/USB_hub"},
+    {"label": "Wikipedia: USB Power Delivery", "url": "https://en.wikipedia.org/wiki/USB_Power_Delivery"},
+    {"label": "Wikipedia: USB4", "url": "https://en.wikipedia.org/wiki/USB4"}
+  ],
+  "sections": [
+    {
+      "heading": "The port that replaced them all",
+      "caption": "USB arrived in 1996 to replace a pile of different ports.",
+      "narration": "Before USB, a typical PC had a keyboard connector, a mouse connector, a parallel printer port, a serial port, and maybe a joystick port. Each one had its own plug and its own rules. USB, the Universal Serial Bus, arrived in 1996 to replace that mess with one connector that could host almost anything. The idea was ambitious: one bus, hot-swappable devices, automatic setup, and power delivered over the same cable. Today it is hard to buy a computer without it.",
+      "image_queries": ["USB 3.0", "USB flash drive", "USB Type-C plug"]
+    },
+    {
+      "heading": "Host and device",
+      "caption": "The host asks; the device answers. Devices never talk out of turn.",
+      "narration": "USB is a host-controlled bus. One side, the host, is usually your computer. The host has the host controller and runs the show. The other side is the device: a keyboard, a drive, a webcam, a phone. Devices never talk whenever they feel like it. The host polls them, giving each one turns on the bus, and the device answers when asked. That structure feels strict, but it is what makes USB reliable and cheap to build. Even a simple microcontroller can be a USB device.",
+      "image_queries": ["USB connector", "USB hub", "USB flash drive"]
+    },
+    {
+      "heading": "Plug and play enumeration",
+      "caption": "Enumeration: the host asks the device who it is and what it needs.",
+      "narration": "When you plug in a USB device, the host notices a voltage change on the data lines and starts a conversation called enumeration. First it gives the device an address on the bus. Then it asks for descriptors, small data structures that say who the device is, what it does, and how much power it wants. That is how your computer knows a device is a keyboard before you press a key. The operating system reads these descriptors and loads the right driver, usually in less than a second.",
+      "image_queries": ["USB flash drive", "USB Type-C plug", "USB 3.0"]
+    },
+    {
+      "heading": "Endpoints and transfer types",
+      "caption": "Endpoints carry bulk data, quick events, or steady audio streams.",
+      "narration": "Inside a device, USB data moves through endpoints, numbered channels that each behave in a fixed way. Control transfers carry setup commands. Bulk transfers move lots of data with checks and retries, perfect for a flash drive. Interrupt transfers are small and frequent, for keyboards and mice. Isochronous transfers arrive on a steady schedule with no retries, for webcams and audio. A device can offer several endpoints at once, which is how a headset sends audio and receives button presses over a single cable.",
+      "image_queries": ["USB connector", "USB hub", "USB flash drive"]
+    },
+    {
+      "heading": "From USB 1.1 to USB4",
+      "caption": "USB grew from 12 Mbps to 40 Gbps, and the names got confusing.",
+      "narration": "USB has grown a lot. USB 1.1 ran at twelve megabits per second, and USB 2.0 raised that to four hundred eighty, which is why fast drives are still called hi-speed. USB 3.0 jumped to five gigabits per second and introduced the SuperSpeed lanes. Later versions doubled and doubled again, reaching twenty and forty gigabits with USB4. The names got messy too, which is why the industry now labels ports by speed and wattage instead of version numbers. Through it all, a USB 2.0 keyboard still works in a modern port.",
+      "image_queries": ["USB 3.0", "USB Type-C plug", "USB-C"]
+    },
+    {
+      "heading": "Power over USB",
+      "caption": "USB Power Delivery negotiates up to 240 W over USB-C.",
+      "narration": "USB has always carried power, but early versions only offered a little. USB 2.0 supplied five volts at up to five hundred milliamps, about two and a half watts. USB Battery Charging and later USB Power Delivery changed that. With USB-C and Power Delivery, a device and its charger negotiate voltage and current over the configuration channel, and the cable itself can carry up to five amps. The result is up to two hundred forty watts, enough to charge a laptop or power a monitor from the same cable that carries data.",
+      "image_queries": ["USB-C", "USB Type-C plug", "USB hub"]
+    },
+    {
+      "heading": "Hubs, cables and why they matter",
+      "caption": "Hubs branch one port. Bad or charge-only cables cause most issues.",
+      "narration": "Finally, USB is built to branch. A hub lets one port host several devices, and up to five hubs can be chained in tiers. The host and devices also negotiate which speed to use, so a slow cable or device does not break the bus, it just slows down that branch. The most common USB problem is not software at all: it is cables. A charge-only cable has no data wires, and a long or cheap cable can cause dropouts. When a port misbehaves, try a known good cable first.",
+      "image_queries": ["USB hub", "USB flash drive", "USB 3.0"]
+    }
+  ]
+}

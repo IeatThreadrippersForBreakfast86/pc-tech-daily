@@ -1,0 +1,70 @@
+{
+  "slug": "what-is-firmware",
+  "title": "What Is Firmware? The Software Inside Your Hardware",
+  "thumbnail_text": "WHAT IS\nFIRMWARE",
+  "thumbnail_query": "BIOS chip",
+  "summary": "Firmware is the small program built into every device. Learn how BIOS, UEFI, microcode, SSD and router firmware work, and why firmware updates matter.",
+  "tags": [
+    "firmware",
+    "uefi",
+    "bios",
+    "coreboot",
+    "microcode",
+    "firmware update",
+    "pc hardware",
+    "linux",
+    "how computers work",
+    "boot process"
+  ],
+  "hashtags": ["#Firmware", "#PCHardware", "#Linux"],
+  "sources": [
+    {"label": "Wikipedia: Firmware", "url": "https://en.wikipedia.org/wiki/Firmware"},
+    {"label": "Wikipedia: UEFI", "url": "https://en.wikipedia.org/wiki/UEFI"},
+    {"label": "Wikipedia: Coreboot", "url": "https://en.wikipedia.org/wiki/Coreboot"},
+    {"label": "Wikipedia: Microcode", "url": "https://en.wikipedia.org/wiki/Microcode"}
+  ],
+  "sections": [
+    {
+      "heading": "Software baked into hardware",
+      "caption": "Firmware is software stored inside a device that survives power off.",
+      "narration": "Firmware is software that lives inside a device and makes that device work. The name comes from the idea that it sits between hard hardware and soft software, and it is stored in non-volatile memory, so it survives when the power goes off. Your motherboard has firmware. So do your SSD, your graphics card, your router, your printer, and even the battery controller in a laptop. When a device wakes up, firmware is the first code it runs. Nothing else can start until firmware has set the stage.",
+      "image_queries": ["BIOS chip", "flash memory", "UEFI BIOS"]
+    },
+    {
+      "heading": "From BIOS to UEFI",
+      "caption": "UEFI replaced the old BIOS with a bigger, safer boot standard.",
+      "narration": "On a PC, the classic firmware is the BIOS, the Basic Input Output System. For years it was a small program in a ROM chip that checked your hardware, showed a text setup screen, and started the boot loader from a disk. It limited boot drives to two terabytes and ran in a cramped sixteen-bit mode. UEFI, the Unified Extensible Firmware Interface, replaced it. UEFI is larger, knows about partitions and file systems, boots in 64-bit mode, and adds features like Secure Boot, which checks that the bootloader is signed before running it.",
+      "image_queries": ["UEFI BIOS", "UEFI", "BIOS chip"]
+    },
+    {
+      "heading": "What happens at power on",
+      "caption": "Firmware trains memory, tests hardware, then starts the bootloader.",
+      "narration": "When you press the power button, the CPU starts at a fixed address and runs the firmware stored in flash memory. That code brings up memory, trains the link to the RAM, checks that the CPU and power supply are happy, and initializes devices one by one. This is the power-on self test. Then the firmware finds bootable devices, follows the boot order, and hands control to the next stage, usually a bootloader like GRUB, systemd-boot, or Windows Boot Manager. Only then does the operating system kernel start.",
+      "image_queries": ["UEFI BIOS", "BIOS chip", "UEFI"]
+    },
+    {
+      "heading": "Firmware in SSDs, GPUs and routers",
+      "caption": "SSDs, GPUs and routers each run their own firmware.",
+      "narration": "Firmware is not just for motherboards. An SSD runs firmware that manages flash memory: it maps logical blocks to physical cells, handles wear leveling, and runs garbage collection. A graphics card has firmware that sets clocks, power limits, and fan curves. A Wi-Fi router runs firmware that implements networking, usually a small Linux system. Many devices even let you replace that firmware. On routers, OpenWrt is a popular open source option. On graphics cards, people have long modified firmware to change performance and power behavior.",
+      "image_queries": ["M.2 SSD", "Wi-Fi router", "AMD Radeon RX"]
+    },
+    {
+      "heading": "Microcode: firmware in the CPU",
+      "caption": "CPU microcode can be updated at boot to fix bugs and flaws.",
+      "narration": "The CPU has firmware too, called microcode. It is the layer that translates complex machine instructions into the simpler internal operations the chip performs. Microcode is built into the processor at the factory, but it can be updated. Operating systems and firmware load newer microcode at boot, which is how many security flaws and bugs get fixed without buying a new CPU. On Linux, the kernel can load microcode early through the initramfs. If you skip those updates, you may keep a known vulnerability.",
+      "image_queries": ["CPU die", "AMD Ryzen 9 3900X", "AMD Ryzen processor"]
+    },
+    {
+      "heading": "Open firmware: coreboot",
+      "caption": "Coreboot and Libreboot are open alternatives to closed BIOS code.",
+      "narration": "Most PC firmware is closed source, which makes it hard to audit or improve. A community has built open alternatives. Coreboot is a lightweight firmware that does the minimum hardware setup and then runs a payload, such as SeaBIOS, Tianocore, or a Linux kernel. It boots very fast and is used in Chromebooks and some servers. Projects like Libreboot and Open Source BIOS variants go further on older ThinkPads. Open firmware is not for everyone, but it shows that boot code does not have to be a black box.",
+      "image_queries": ["coreboot", "Libreboot", "ThinkPad"]
+    },
+    {
+      "heading": "Why firmware updates matter",
+      "caption": "Firmware updates fix security holes, stability and hardware support.",
+      "narration": "Firmware bugs can be serious. Updates fix security holes like the Meltdown and Spectre era microcode patches, repair USB and sleep problems, add support for newer CPUs, and improve memory stability. On a laptop, firmware updates also manage battery charging and thermal limits. The usual way to update is through the vendor tool, or on Linux through fwupd, which many distributions include. Read the notes, keep the laptop plugged in, and do not power off during the flash. A failed firmware update can leave a device unable to boot.",
+      "image_queries": ["UEFI BIOS", "BIOS chip", "UEFI"]
+    }
+  ]
+}
