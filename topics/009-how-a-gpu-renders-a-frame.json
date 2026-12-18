@@ -1,0 +1,69 @@
+{
+  "slug": "how-a-gpu-renders-a-frame",
+  "title": "How Does a GPU Turn Math Into a Picture?",
+  "thumbnail_text": "GPU RENDERING\nEXPLAINED",
+  "thumbnail_query": "GeForce RTX 4070",
+  "summary": "A tour of the graphics pipeline: vertices, triangles, rasterization, shaders, textures, VRAM and vsync, and why a GPU is built from thousands of small parallel cores.",
+  "tags": [
+    "gpu",
+    "graphics card",
+    "3d rendering",
+    "rasterization",
+    "shaders",
+    "vram",
+    "how gpu works",
+    "pc hardware",
+    "gaming",
+    "gpu explained"
+  ],
+  "hashtags": ["#GPU", "#PCHardware", "#Graphics"],
+  "sources": [
+    {"label": "Wikipedia: Graphics pipeline", "url": "https://en.wikipedia.org/wiki/Graphics_pipeline"},
+    {"label": "Wikipedia: Shader", "url": "https://en.wikipedia.org/wiki/Shader"},
+    {"label": "Wikipedia: Rasterisation", "url": "https://en.wikipedia.org/wiki/Rasterisation"}
+  ],
+  "sections": [
+    {
+      "heading": "A factory for pixels",
+      "caption": "A graphics card is built to do simple math on a huge amount of data at once.",
+      "narration": "Every frame on your monitor starts as a pile of numbers. A game tells the graphics card where objects are, what they look like, and where the camera sits. The GPU's job is to turn all of that into a grid of colored pixels, sixty times a second or more. A graphics card is really a specialized factory for that one task. It is not faster than your CPU at everything. It is just built to do the same simple math on a huge amount of data at the same time.",
+      "image_queries": ["GeForce RTX 4070", "GeForce", "Radeon RX"]
+    },
+    {
+      "heading": "Vertices and triangles",
+      "caption": "Every 3D model is built from vertices joined into triangles.",
+      "narration": "Step one is the vertex stage. An object is described by points in three-dimensional space, called vertices, connected into triangles. Triangles are the simplest flat shape, so every model, from a character to a brick wall, is broken down into thousands of them. The GPU runs a vertex shader on each corner to project it onto your screen, applying the camera's perspective and movement. What comes out is a flat set of triangles that maps onto the pixels of your display.",
+      "image_queries": ["GeForce RTX 4070", "Nvidia graphics card", "Radeon"]
+    },
+    {
+      "heading": "Rasterization",
+      "caption": "Rasterization works out which pixels each triangle covers.",
+      "narration": "Now the GPU has to decide which pixels are covered by each triangle. That step is called rasterization. For every triangle, it works out which pixels fall inside the shape and how far from each edge they sit. Those distances let it blend color smoothly across the triangle later. Triangles that are smaller than a single pixel or completely hidden behind another object are skipped or discarded early. This is why the hardware can throw away a lot of work before a single pixel is shaded.",
+      "image_queries": ["GPU die shot", "Radeon HD 5870", "GeForce"]
+    },
+    {
+      "heading": "Shaders, one pixel at a time",
+      "caption": "A pixel shader decides the final color of every covered pixel.",
+      "narration": "Next comes the pixel or fragment shader. This is a small program that runs once for every pixel the triangle covers. It decides the final color by combining lighting, reflections, and material properties. Because each pixel is independent, the GPU can run the same shader on thousands of pixels in parallel. That is the key to graphics speed. A frame at 1080p has about two million pixels, and if each one needs several passes, the GPU is doing tens of millions of shader runs for a single frame.",
+      "image_queries": ["GeForce", "Radeon RX", "Radeon HD 5870"]
+    },
+    {
+      "heading": "Textures and VRAM",
+      "caption": "Textures, buffers and models all live in the GPU's own memory.",
+      "narration": "Objects look detailed because of textures, which are images mapped onto triangles like wallpaper on a wall. A texture lookup asks, for this point on this triangle, what color is stored in this image? All those textures, buffers, and the model data itself live in VRAM, the memory on the graphics card. It is fast and wide, but its capacity decides how large the textures and frame buffers can be. When a game runs out of VRAM, it has to swap data in and out, and frame rates fall.",
+      "image_queries": ["GDDR6", "GDDR5", "Radeon HD 5870"]
+    },
+    {
+      "heading": "The framebuffer and vsync",
+      "caption": "VSync waits for the monitor so two frames never mix on screen.",
+      "narration": "Once every triangle is shaded, the results land in a framebuffer, a picture-sized block of memory holding the finished image. The display engine scans that buffer out to your monitor, line by line. If a new frame is swapped in while the screen is still being drawn, the top and bottom halves can come from different frames, which you see as tearing. VSync waits for the monitor to finish a refresh before swapping, which removes tearing at the cost of a little input lag.",
+      "image_queries": ["Radeon HD 5870", "VGA connector", "GeForce RTX 4070"]
+    },
+    {
+      "heading": "Why GPUs are parallel machines",
+      "caption": "Thousands of small cores beat a few big ones at pixel math.",
+      "narration": "Everything so far is the same few operations repeated on enormous amounts of data. So a GPU is built from thousands of small cores instead of a few big ones. A modern graphics card can have far more shader units than a CPU has cores, and it hides memory delays by switching between many ready threads. That design is why GPUs are also good at other parallel jobs, like physics, video encoding, and machine learning. The graphics card started as a pixel machine and grew into a general parallel computer.",
+      "image_queries": ["GeForce RTX 4070", "Radeon RX", "graphics card"]
+    }
+  ]
+}

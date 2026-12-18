@@ -1,0 +1,69 @@
+{
+  "slug": "cpu-pipeline-branch-prediction",
+  "title": "CPU Pipelines and Branch Prediction, Explained",
+  "thumbnail_text": "BRANCH\nPREDICTION",
+  "thumbnail_query": "CPU die shot",
+  "summary": "Why a CPU works like an assembly line, why branches slow it down, and how branch predictors and speculative execution keep the instructions flowing.",
+  "tags": [
+    "cpu pipeline",
+    "branch prediction",
+    "cpu explained",
+    "speculative execution",
+    "computer architecture",
+    "how cpu works",
+    "pc hardware",
+    "linux",
+    "spectre",
+    "instruction pipeline"
+  ],
+  "hashtags": ["#CPU", "#PCHardware", "#ComputerScience"],
+  "sources": [
+    {"label": "Wikipedia: Instruction pipelining", "url": "https://en.wikipedia.org/wiki/Instruction_pipelining"},
+    {"label": "Wikipedia: Branch predictor", "url": "https://en.wikipedia.org/wiki/Branch_predictor"},
+    {"label": "Wikipedia: Spectre (security vulnerability)", "url": "https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)"}
+  ],
+  "sections": [
+    {
+      "heading": "An assembly line for instructions",
+      "caption": "Many instructions are in flight at the same time inside the CPU.",
+      "narration": "A processor does not finish one instruction before starting the next. That would waste most of the chip. Instead, it works like a factory line. While one instruction is being fetched from memory, another is being decoded, a third is running its calculation, and a fourth is writing its result back. Each stage does a small piece of the work, and many instructions are in flight at once. This is called pipelining, and it is one of the main reasons CPUs got so much faster over the years.",
+      "image_queries": ["CPU die shot", "Intel CPU die", "CPU core die shot"]
+    },
+    {
+      "heading": "The classic five stages",
+      "caption": "Fetch, decode, execute, memory, write back. One instruction per cycle.",
+      "narration": "A simple pipeline has five stages. Fetch brings the instruction in. Decode works out what it means. Execute performs the arithmetic or logic. Memory accesses data if needed. And write back stores the result in a register. In an ideal world, every stage has one instruction every clock cycle, so a five-stage pipeline finishes one instruction per cycle even though each one takes five. Modern chips have far deeper pipelines with more stages, but the idea is the same.",
+      "image_queries": ["Pentium 4", "Intel Core i7", "AMD Ryzen processor"]
+    },
+    {
+      "heading": "Hazards: when the line stalls",
+      "caption": "A dependency or resource clash leaves empty bubbles in the pipeline.",
+      "narration": "Real programs do not always flow in a straight line. A later instruction might need the result of an earlier one that is not ready yet. Or two instructions might want the same hardware at once. These conflicts are called hazards, and they force the pipeline to stall, leaving empty bubbles that waste cycles. Designers add forwarding paths so results can be passed along before they are officially written back. When they cannot avoid a stall, the goal becomes making stalls as rare as possible.",
+      "image_queries": ["CPU core die shot", "CPU die shot", "Intel CPU die"]
+    },
+    {
+      "heading": "Why branches hurt",
+      "caption": "A branch has no answer until the calculation finishes. The pipeline must guess.",
+      "narration": "Branches are the worst case. An if statement or a loop asks a question, and the CPU does not know the answer until the calculation finishes. But the pipeline is already fetching the next instructions. If it waits for every branch, it wastes several cycles each time. A typical program has a branch every five instructions or so, which would crush performance. So instead of waiting, the processor guesses which way the branch will go and keeps fetching down the predicted path.",
+      "image_queries": ["Intel Core i7", "AMD Ryzen processor", "Pentium 4"]
+    },
+    {
+      "heading": "How the predictor learns",
+      "caption": "Predictors learn from history and reach well over ninety percent accuracy.",
+      "narration": "The guess comes from a branch predictor. The simplest versions remember what a branch did last time, or count how it usually goes. Better ones keep tables of history patterns and even look at the path taken to reach the branch. A loop that runs a thousand times is easy: predict taken every time until the end. A hard-to-predict branch, like one that depends on random data, can cost real time. Predictors reach well over ninety percent accuracy on typical code, but the misses still matter.",
+      "image_queries": ["CPU socket", "motherboard", "Intel CPU die"]
+    },
+    {
+      "heading": "Speculative execution and Spectre",
+      "caption": "Wrong guesses are thrown away, but their side effects can leak data.",
+      "narration": "Once the CPU guesses, it does not just fetch. It runs the instructions ahead, out of order, using a technique called speculative execution. If the guess was right, the results are kept and nothing was lost. If it was wrong, those results are thrown away and the correct path starts over. In 2018, researchers showed that the side effects of thrown-away work can still leak data. That family of flaws is called Spectre, and it forced chip makers to add new defenses.",
+      "image_queries": ["AMD Ryzen processor", "Intel Core i7", "CPU die shot"]
+    },
+    {
+      "heading": "What this means for your code",
+      "caption": "Predictable loops run fast. Branches on random data are expensive.",
+      "narration": "You can see the pipeline in your own programs. A loop over a contiguous array is easy to predict and easy to prefetch. A branch on unpredictable data is expensive, which is why sorting data first, or replacing branches with arithmetic, can sometimes speed up hot code. The same idea shows up in hardware: deep pipelines and good predictors win benchmarks, but they also raise power use and security questions. The pipeline is a bet that the next instruction is already known, and everything else follows from that bet.",
+      "image_queries": ["CPU socket", "motherboard", "AMD Ryzen processor"]
+    }
+  ]
+}
