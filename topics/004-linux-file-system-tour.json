@@ -1,0 +1,68 @@
+{
+  "slug": "linux-file-system-tour",
+  "title": "A Beginner Tour of the Linux File System",
+  "thumbnail_text": "LINUX FILES\nTOUR",
+  "thumbnail_query": "Linux desktop",
+  "summary": "A friendly tour of the Linux directory tree: what lives in /home, /etc, /usr, /var, /tmp, /proc, /dev, /mnt, /opt and /boot, and how to explore it all with ls and cd.",
+  "tags": [
+    "linux file system",
+    "linux directory structure",
+    "linux tutorial",
+    "linux for beginners",
+    "filesystem hierarchy standard",
+    "linux commands",
+    "ls cd pwd",
+    "linux explained",
+    "pc hardware"
+  ],
+  "hashtags": ["#Linux", "#LinuxTutorial", "#TechTips"],
+  "sources": [
+    {"label": "Wikipedia: Filesystem Hierarchy Standard", "url": "https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard"},
+    {"label": "The Linux Documentation Project: Filesystem Hierarchy Standard", "url": "https://tldp.org/LDP/Linux-Filesystem-Hierarchy/html/"},
+    {"label": "Wikipedia: procfs", "url": "https://en.wikipedia.org/wiki/Procfs"}
+  ],
+  "sections": [
+    {
+      "heading": "One tree, starting at root",
+      "caption": "Linux has one root directory, slash, and everything hangs below it.",
+      "narration": "One of the first things new Linux users notice is that there are no drive letters. Everything lives in one big tree, and the tree starts at a single slash, called the root directory. Hard drives, USB sticks and network shares are all attached somewhere inside that tree as mount points. So instead of going to C: or D:, you start at slash and walk down. Let's take a tour of what lives where, and why.",
+      "image_queries": ["Linux desktop", "GNOME 40", "GNOME 3.38"]
+    },
+    {
+      "heading": "/home: your personal files",
+      "caption": "/home/<you> holds your documents, downloads and app settings.",
+      "narration": "Under slash home, each user gets a folder named after their account, for example slash home slash matthew. This is your personal space: documents, downloads, pictures, and hidden configuration files for your desktop and apps. If you are the only user, this is where you will spend most of your time. Programs also store your settings here, which is why you can back up your home folder and keep your setup when you reinstall the system.",
+      "image_queries": ["Ubuntu 18.04", "Linux Mint Cinnamon", "KDE Plasma desktop"]
+    },
+    {
+      "heading": "/etc, /usr and /var",
+      "caption": "/etc is configuration, /usr is software, /var is changing data.",
+      "narration": "Three system folders do most of the heavy lifting. ETC holds configuration files, plain text settings for the system and services, such as network configs and user accounts. USR holds installed programs, libraries and shared data, the read-only software that the package manager puts there. VAR holds variable data that changes at runtime: logs in var slash log, caches, spooled print jobs, and databases. A good rule of thumb: ETC is settings, USR is software, VAR is changing state.",
+      "image_queries": ["Linux", "Debian", "Xfce"]
+    },
+    {
+      "heading": "/tmp, /proc and /dev",
+      "caption": "/proc is a live view of the kernel; /dev holds device files.",
+      "narration": "TMP is for temporary files. Many programs write there, and it is often cleared on reboot. PROC and SYS are more unusual: they are virtual file systems created by the kernel in memory. Reading files in proc gives you live information about processes, memory and CPU, which is why tools like top get their numbers there. DEV holds device files. For example, dev slash sda is often your first SATA disk, and dev slash null is a special file that throws away anything you write to it.",
+      "image_queries": ["Intel Core i7", "AMD Ryzen processor", "Tux"]
+    },
+    {
+      "heading": "/mnt, /media and /opt",
+      "caption": "USB drives mount under /media; /mnt is for manual mounts.",
+      "narration": "Where do other disks appear? MNT is a place for temporary manual mounts, and MEDIA is where the desktop usually mounts USB drives and optical discs. If you plug in a USB stick, you will often find it under media slash your username. OPT is for optional third-party software that ships as its own folder, like some commercial apps or browser builds. Some packages also put software in local or snap, but that is a story for another day.",
+      "image_queries": ["M.2 SSD", "SSD", "Crucial SSD"]
+    },
+    {
+      "heading": "/boot and the boot files",
+      "caption": "/boot contains the kernel and bootloader files; leave it alone.",
+      "narration": "BOOT holds the files needed to start the system: the Linux kernel image, the initial ram disk, and bootloader configuration. On modern UEFI machines there is also an EFI directory with the bootloader files the firmware can read. This folder is small but critical, so do not move or delete things in it unless you know what you are doing. If you ever need to repair a bootloader, this is one of the places you will be working in.",
+      "image_queries": ["motherboard", "motherboard CPU socket", "ASUS motherboard"]
+    },
+    {
+      "heading": "Try it: ls, cd and pwd",
+      "caption": "Explore with pwd, ls and cd; just looking around is safe.",
+      "narration": "Ready to explore? Open a terminal. Type PWD to see where you are, usually your home folder. Type LS to list the files, and LS slash to look at the root directory. Use CD slash etc to move into a folder, and CD followed by two dots to go back up one level. If you get lost, CD with no arguments takes you straight home. You cannot break anything by just looking around, so take a few minutes and explore your own system.",
+      "image_queries": ["GNOME 40", "GNOME 3.38", "Ubuntu desktop screenshot"]
+    }
+  ]
+}

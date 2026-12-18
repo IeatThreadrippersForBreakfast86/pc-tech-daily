@@ -1,0 +1,70 @@
+{
+  "slug": "how-a-psu-works",
+  "title": "How a PC Power Supply Works",
+  "thumbnail_text": "PSU\nEXPLAINED",
+  "thumbnail_query": "ATX power supply",
+  "summary": "What happens inside your PC's power supply: AC to DC conversion, power factor correction, high-frequency switching, the 12V, 5V and 3.3V rails, wattage, 80 PLUS efficiency and safety.",
+  "tags": [
+    "power supply unit",
+    "psu explained",
+    "pc power supply",
+    "80 plus",
+    "power factor correction",
+    "switching power supply",
+    "pc hardware",
+    "pc building",
+    "atx psu",
+    "linux"
+  ],
+  "hashtags": ["#PCHardware", "#PCBuilding", "#TechTips"],
+  "sources": [
+    {"label": "Wikipedia: Power supply unit (computer)", "url": "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"},
+    {"label": "Wikipedia: 80 Plus", "url": "https://en.wikipedia.org/wiki/80_Plus"},
+    {"label": "Wikipedia: Power factor correction", "url": "https://en.wikipedia.org/wiki/Power_factor_correction"},
+    {"label": "Wikipedia: Switched-mode power supply", "url": "https://en.wikipedia.org/wiki/Switched-mode_power_supply"}
+  ],
+  "sections": [
+    {
+      "heading": "AC in, DC out",
+      "caption": "The PSU converts high-voltage AC from the wall into low-voltage DC.",
+      "narration": "Your wall outlet delivers alternating current at around one hundred twenty volts in North America, or two hundred thirty in much of the world. Your PC, however, needs low-voltage direct current. The power supply unit, or PSU, is the box in the corner of your case that makes that conversion. It takes AC from the wall and produces steady DC outputs on several rails. It also isolates you from the mains, so the low-voltage side stays safe to touch when the unit is off.",
+      "image_queries": ["ATX power supply", "computer power supply", "ATX"]
+    },
+    {
+      "heading": "Rectifier and power factor",
+      "caption": "The rectifier makes DC, and active PFC shapes the input current.",
+      "narration": "The first stage is the input side. A bridge rectifier turns the incoming AC into a bumpy DC voltage, and capacitors smooth it out. Better supplies also include active power factor correction, or PFC. Without it, the supply draws current in short spikes, which wastes capacity on the grid. Active PFC shapes the input current so it follows the voltage waveform closely, and it lets the supply work with a wide range of input voltages. That is why most modern units are labelled full range.",
+      "image_queries": ["switching power supply", "ATX power supply", "ATX"]
+    },
+    {
+      "heading": "High-frequency switching",
+      "caption": "Switching at high frequency lets the transformer and filters be small.",
+      "narration": "Next, the supply chops that high-voltage DC into a high-frequency square wave, tens of thousands of times per second. This is the trick that makes a modern PSU small and efficient. Higher frequency means the transformer and filter components can be much smaller than the heavy iron transformer you would need at fifty or sixty hertz. A tiny controller chip adjusts the switching pattern continuously to keep the outputs steady, even when your CPU suddenly jumps from idle to full load.",
+      "image_queries": ["power supply fan", "switching power supply", "computer power supply"]
+    },
+    {
+      "heading": "The rails: 12V, 5V and 3.3V",
+      "caption": "The 12V rail feeds the CPU and GPU; 5V and 3.3V feed logic.",
+      "narration": "The transformer steps the voltage down, and rectifiers and filters on the secondary side produce the main rails. The twelve-volt rail does the heavy lifting. It feeds the CPU voltage regulator, the graphics card, and the motors in hard drives and fans. The five-volt and three-point-three-volt rails power logic, USB ports and some storage electronics. In modern systems, most of the total power flows on the twelve-volt rail, so its current rating matters more than any other single number.",
+      "image_queries": ["ATX power supply", "ATX", "computer power supply"]
+    },
+    {
+      "heading": "Wattage and the 12V number",
+      "caption": "Look at the 12V amps on the label, not just the total wattage.",
+      "narration": "When you shop for a PSU, you see a big wattage number, like six hundred fifty watts. That is the total across all rails, not the only number that matters. Check the label: how many amps can the twelve-volt rail deliver, and is it a single rail or several? Multiply twelve volts by the amps to get the twelve-volt wattage. A good quality unit can deliver almost its full rating there. A cheap unit may advertise a big total while barely powering your graphics card. Quality matters too, because a bad PSU can damage every part it feeds.",
+      "image_queries": ["Intel Core i7", "GeForce", "Threadripper"]
+    },
+    {
+      "heading": "80 PLUS efficiency",
+      "caption": "80 PLUS rates efficiency, which means less waste heat and noise.",
+      "narration": "Efficiency is the ratio of DC power out to AC power in. The rest is lost as heat. The 80 PLUS program rates supplies at twenty, fifty and one hundred percent load: eighty percent efficiency is the entry level, while Gold, Platinum and Titanium push higher. Higher efficiency means less heat, less fan noise, and a lower power bill. It also usually signals better components. But high efficiency does not mean high quality on its own, so check reviews and protections as well.",
+      "image_queries": ["ATX power supply", "power supply fan", "switching power supply"]
+    },
+    {
+      "heading": "Modular cables and safety",
+      "caption": "Never open a PSU: its capacitors can hold a dangerous charge.",
+      "narration": "Modular supplies let you attach only the cables you need, which keeps airflow clean. Before buying, check that the unit has the connectors your parts need, like the twelve-volt EPS for the CPU and the eight-pin or sixteen-pin PCIe power connectors for the graphics card. One safety rule: never open a PSU. The big capacitors inside can hold a dangerous charge long after the unit is unplugged, even for hours. Replace a faulty supply; do not repair it yourself. Buy from a known brand with proper safety certification.",
+      "image_queries": ["computer power supply", "ATX power supply", "ATX"]
+    }
+  ]
+}
