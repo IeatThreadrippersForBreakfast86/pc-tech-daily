@@ -1,0 +1,116 @@
+name: Daily video
+
+on:
+  schedule:
+    # Target: 04:00 America/New_York every day.
+    # Both UTC times are scheduled; run.py checks the Eastern clock, so only the
+    # run that lands at or after 04:00 ET does the upload.
+    - cron: "0 8 * * *"   # 04:00 EDT (daylight saving time, roughly March-November)
+    - cron: "0 9 * * *"   # 04:00 EST (standard time, roughly November-March)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build the video only (no upload, no state change)"
+        type: boolean
+        default: false
+      topic:
+        description: "Topic slug or number (empty = next unused topic)"
+        type: string
+        default: ""
+      ignore_time_gate:
+        description: "Upload now even if it is before 04:00 Eastern"
+        type: boolean
+        default: false
+      privacy:
+        description: "Privacy for this manual run (empty = repo variable YT_PRIVACY or public)"
+        type: choice
+        options: ["", "public", "unlisted", "private"]
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  daily-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Build and publish the daily video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ -n "${{ inputs.topic }}" ]; then ARGS+=(--topic "${{ inputs.topic }}"); fi
+          if [ -n "${{ inputs.privacy }}" ]; then ARGS+=(--privacy "${{ inputs.privacy }}"); fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--skip-upload)
+          else
+            ARGS+=(--publish)
+            if [ "${{ inputs.ignore_time_gate }}" = "true" ]; then ARGS+=(--ignore-time-gate); fi
+          fi
+          echo "Running: python run.py ${ARGS[*]}"
+          python run.py "${ARGS[@]}"
+
+      - name: Keep the video files as a workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-video-${{ github.run_id }}
+          if-no-files-found: warning
+          retention-days: 30
+          path: |
+            output/**/video.mp4
+            output/**/thumbnail.jpg
+            output/**/description.txt
+            output/**/credits.md
+            output/**/script.md
+            output/**/metadata.json
+
+      - name: Commit state and video records
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state videos
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: record daily video $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "State pushed."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not push state changes to the repository." >&2
+          exit 1
